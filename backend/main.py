@@ -15,7 +15,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from config import settings
 from dependencies import SESSION_HEADER
-from routers import connection, pdm
+from routers import charts, connection, glossary, models, pdm
 from security import install_log_redaction
 from services.session_store import store
 
@@ -69,7 +69,10 @@ app.add_middleware(
 )
 
 app.include_router(connection.router)
+app.include_router(glossary.router)
 app.include_router(pdm.router)
+app.include_router(models.router)
+app.include_router(charts.router)
 
 
 @app.get("/api/health", tags=["meta"])

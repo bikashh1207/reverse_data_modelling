@@ -7,12 +7,39 @@ The pipeline runs bottom-up, and the split between its stages is deliberate:
 
 | Stage   | How it's produced                            | Why |
 | ------- | -------------------------------------------- | --- |
-| **PDM** | Deterministic BigQuery schema introspection  | Anything factually derivable from metadata must not be hallucinated |
+| **PDM** | Deterministic schema introspection           | Anything factually derivable from metadata must not be hallucinated |
 | **LDM** | Claude (`claude-sonnet-4-6`), given the PDM + glossary | Mapping technical names to business terminology is a judgement task |
 | **CDM** | Claude, given the LDM                        | Collapsing entities into domain concepts is a judgement task |
 
 Because the PDM is generated without a model in the loop, the LLM stages only ever
 operate on already-verified structure.
+
+Schema comes from **either** a live BigQuery dataset **or** a `.sql` DDL file, and the
+LDM/CDM stages fall back to a deterministic rules engine when no `ANTHROPIC_API_KEY` is
+set — so the whole pipeline runs with no credentials at all.
+
+## Run the credit-risk demo
+
+```bash
+cd backend && python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cd .. && python scripts/demo.py
+```
+
+No GCP account, no API key, no network. Roughly ten seconds later `artifacts/` holds:
+
+```
+credit_risk_pdm.svg / .png / .pdf     physical model
+credit_risk_ldm.svg / .png            logical model
+credit_risk_cdm.svg / .png            conceptual model
+credit_risk_glossary.csv              189 column definitions, 8 entities
+{pdm,ldm,cdm}.json  {pdm,ldm,cdm}.mmd  serialised models + Mermaid source
+```
+
+The demo dataset is a retail-banking credit-risk warehouse: `customer`,
+`credit_facility`, `credit_exposure`, `collateral`, `collateral_allocation`,
+`risk_assessment`, `risk_metric_snapshot`, `credit_event` — 8 entities, 189 columns,
+12 declared foreign keys.
 
 ---
 
@@ -21,11 +48,11 @@ operate on already-verified structure.
 | Phase | Scope | State |
 | ----- | ----- | ----- |
 | 1 | Backend foundation: BigQuery connection, schema introspection, PDM generation, schemas | ✅ Done |
-| 2 | Glossary ingestion (CSV/Excel/JSON/manual) | ⏳ Not started |
-| 3 | Claude pipeline: LDM + CDM generation with retry | ⏳ Not started |
-| 4 | Export: JSON / YAML / Mermaid / PDF / ZIP | ⏳ Not started |
-| 5 | React frontend with React Flow diagrams | ⏳ Not started |
-| 6 | End-to-end integration testing | ⏳ Not started |
+| 2 | Glossary ingestion (CSV/Excel/JSON/manual) + credit-risk glossary | ✅ Done |
+| 3 | LDM + CDM generation — Claude with a deterministic fallback | ✅ Done |
+| 4 | DDL source adapter, ER chart rendering (SVG/PNG/PDF/Mermaid) | ✅ Done |
+| 5 | Export endpoints (YAML, ZIP) and synthetic demo data | ⏳ Not started |
+| 6 | React frontend with React Flow diagrams | ⏳ Not started |
 
 ---
 
@@ -36,9 +63,15 @@ cd backend
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
-cp .env.example .env          # only needed from phase 3 onward
-pytest                        # 96 tests, no credentials required
+cp .env.example .env          # only needed to enable Claude
+pytest                        # 199 tests, no credentials required
 uvicorn main:app --reload     # http://localhost:8000/docs
+```
+
+### Connecting to a DDL file (no credentials)
+
+```bash
+curl -F "file=@backend/data/ddl/credit_risk.sql" http://localhost:8000/api/connect/ddl
 ```
 
 ### Connecting to BigQuery
@@ -134,37 +167,117 @@ backend/
 │   ├── session_store.py     SQLite artifacts + in-memory credentials
 │   ├── inference.py         Pure PK/FK/junction heuristics
 │   ├── pdm_builder.py       Inference output -> PDM wire format
-│   └── bigquery_service.py  All BigQuery I/O
-├── routers/                 connection.py, pdm.py
-└── tests/                   96 offline tests + recorded schema fixture
+│   ├── bigquery_service.py  All BigQuery I/O
+│   ├── ddl_parser.py        Tolerant BigQuery CREATE TABLE parser
+│   ├── schema_source.py     SchemaSource protocol: BigQuery | DDL
+│   ├── glossary_service.py  Ingest, normalise, dedupe, roll up
+│   ├── model_rules.py       Deterministic LDM/CDM generation
+│   ├── claude_service.py    Claude wrapper: retry, token/latency logging
+│   ├── chart_service.py     SVG + Mermaid ER diagrams
+│   └── render_service.py    SVG -> PNG/PDF via headless Chromium
+├── config/
+│   ├── chart_views.yaml     Per-entity column subset, colour, layout
+│   └── model_rules.yaml     Logical types, relationship phrasing, CDM concepts
+├── data/
+│   ├── ddl/credit_risk.sql  The warehouse DDL (mojibake repaired)
+│   └── glossary/            Curated definitions + generated CSV
+├── routers/                 connection, glossary, pdm, models, charts
+└── tests/                   199 offline tests
+scripts/
+├── demo.py                  End-to-end offline pipeline -> artifacts/
+└── build_glossary.py        Regenerate the glossary CSV from the DDL
 ```
 
-`inference.py` and `pdm_builder.py` are pure functions over plain dicts with no
-`google.cloud` import, which is what makes the entire PDM layer testable offline.
+`inference.py`, `pdm_builder.py`, `model_rules.py` and `chart_service.py` have no
+`google.cloud` import, which is what makes the whole modelling layer testable offline.
+
+---
+
+## The credit-risk demo
+
+### What the glossary covers
+
+189 column definitions across 8 entities, in the exact column layout of the
+`data_glossary` table in the warehouse DDL, so it can be loaded straight back:
+
+```
+table_name, physical_column, data_type, is_nullable, business_entity, business_term,
+regulatory_tag, confidence, source_of_definition, definition, open_question
+```
+
+140 of 189 columns carry a regulatory tag (IFRS 9, Basel III IRB, CRR, AnaCredit,
+FINREP/COREP, PII), and 15 rows raise an **open question** for a data steward. Those
+findings are the point of the exercise, not a by-product:
+
+- `collateral.release_date` is typed `STRING` while every other `*_date` is `DATE`.
+- All monetary columns are `INT64` — minor units, or lost decimal precision?
+- `credit_exposure.collateral_type` duplicates `collateral.collateral_type` with no
+  foreign key, so the two will drift.
+- `customer.group_parent_id` references `customer_id` but is not declared as a foreign
+  key; the connected-client hierarchy it forms drives large-exposure aggregation.
+
+Regenerate after editing `data/glossary/credit_risk_definitions.py`:
+
+```bash
+python scripts/build_glossary.py     # fails if any DDL column lacks a definition
+```
+
+### Where each fact comes from
+
+| Fact | Source | Why not elsewhere |
+| --- | --- | --- |
+| Entities, columns, types | DDL | Structural, so it must not be guessed |
+| Primary and foreign keys | DDL `NOT ENFORCED` constraints | 12 of 13 relationships are declared |
+| `customer.group_parent_id` | Naming heuristic | Not declared; reported as `heuristic` |
+| Optionality ("0 to many") | Glossary `is_nullable` | The DDL declares no `NOT NULL` anywhere |
+| Business names, domains | Glossary | Judgement, not derivable from a schema |
+| PDM chart column subset | `config/chart_views.yaml` | Legibility is a presentation choice |
+
+### One deviation from the reference
+
+The reference PDM labels `credit_exposure → credit_facility` "1 to many" while
+annotating the column `facility_id FK nullable`; the reference LDM labels the same edge
+`facility_id (nullable)`. Those disagree. The glossary records the column as nullable
+and the PDM chart therefore draws "0 to many". Flip `is_nullable` to `NO` for
+`credit_exposure.facility_id` if the mandatory reading is the correct one.
 
 ## Tests
 
-96 tests, no credentials and no network. `tests/fixtures/thelook_schema.json` is a
-recorded schema modelled on `bigquery-public-data.thelook_ecommerce`, extended with
-synthetic tables covering a pure bridge table, a PK-that-is-also-an-FK, a
-self-referencing key, and a singular table name ending in `s`.
+199 tests, no credentials and no network. Two suites:
+
+* **Generic inference** against `tests/fixtures/thelook_schema.json`, a recorded schema
+  modelled on `bigquery-public-data.thelook_ecommerce` and extended with synthetic
+  tables covering a pure bridge table, a PK-that-is-also-an-FK, a self-referencing key,
+  and a singular table name ending in `s`.
+* **Credit-risk acceptance** (`test_credit_risk_model.py`), where every assertion is tied
+  to something visible in the reference ER diagrams — entity list, relationship
+  provenance, the curated PDM column subset, `ifrs9_stage` rendering as a category
+  rather than a number, and which foreign keys draw as "0 to many".
 
 ```bash
 cd backend && pytest
 ```
 
-## API (phase 1)
+## API
 
 | Method | Path | Purpose |
 | ------ | ---- | ------- |
 | `GET`  | `/api/health` | Liveness + whether Claude is configured |
 | `POST` | `/api/connect` | Upload a service-account key, open a session |
+| `POST` | `/api/connect/ddl` | Upload a `.sql` file — no credentials needed |
 | `POST` | `/api/disconnect` | Drop credentials, keep generated models |
 | `GET`  | `/api/session` | Session state; works without live credentials |
 | `GET`  | `/api/projects` | Accessible projects |
 | `GET`  | `/api/datasets?project=` | Datasets in a project |
 | `GET`  | `/api/tables?project=&dataset=` | Tables with row counts and last-modified |
+| `POST` | `/api/glossary/upload` | Ingest CSV / Excel / JSON; shape auto-detected |
+| `POST` | `/api/glossary/manual` | Add or replace terms from a JSON payload |
+| `GET`  | `/api/glossary` | Terms, columns, and open questions; searchable |
+| `DELETE` | `/api/glossary/{term}` | Remove one term |
 | `POST` | `/api/pdm/generate` | Introspect and build the PDM |
-| `GET`  | `/api/pdm` | Retrieve this session's PDM |
+| `POST` | `/api/ldm/generate` | Derive the LDM (`?use_claude=` to force a generator) |
+| `POST` | `/api/cdm/generate` | Abstract the CDM |
+| `GET`  | `/api/{pdm,ldm,cdm}` | Retrieve a generated model |
+| `GET`  | `/api/charts/{model}` | `?format=svg\|png\|pdf\|mermaid` |
 
 Session id goes in the `X-Session-Id` header (an HttpOnly cookie is set as a fallback).

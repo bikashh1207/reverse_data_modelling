@@ -1,0 +1,57 @@
+erDiagram
+    Credit_Event {
+        string event_type
+        string event_date
+        string days_past_due
+        string recovery_amount
+        string loss_amount
+        string resolution
+    }
+    Credit_Facility {
+        string approved_limit
+        string facility_type
+        string commitment_status
+        string pricing
+        string validity_period
+    }
+    Collateral {
+        string collateral_type
+        string market_value
+        string haircut
+        string eligibility
+        string allocated_value
+        string seniority
+    }
+    Credit_Exposure {
+        string outstanding_balance
+        string product_type
+        string ifrs_9_stage
+        string arrears_status
+        string maturity
+    }
+    Customer {
+        string customer_identity
+        string legal_entity
+        string segment
+        string industry
+        string internal_rating
+        string default_status
+    }
+    Risk_Measurement {
+        string rating_grade
+        string probability_of_default
+        string loss_given_default
+        string exposure_at_default
+        string expected_credit_loss
+        string risk_weighted_assets
+    }
+    Collateral ||--o{ Customer : "is pledged by"
+    Collateral ||--o{ Credit_Exposure : "secures"
+    Credit_Event ||--o{ Customer : "is recorded against"
+    Credit_Event ||--o{ Credit_Exposure : "affects"
+    Credit_Exposure ||--o{ Customer : "is owed by"
+    Credit_Exposure ||--o{ Credit_Facility : "is drawn under"
+    Credit_Facility ||--o{ Customer : "is granted to"
+    Risk_Measurement ||--o{ Customer : "rates"
+    Risk_Measurement ||--o{ Credit_Exposure : "measures"
+    Customer ||--o{ Customer : "is a subsidiary of"

@@ -1,0 +1,206 @@
+erDiagram
+    COLLATERAL {
+        Identifier collateral_id PK
+        Identifier customer_id FK
+        Text collateral_reference
+        Text collateral_type
+        Text collateral_sub_type
+        Text basel_collateral_class
+        Boolean eligibility_flag
+        Text currency
+        Decimal original_value
+        Decimal market_value
+        Date valuation_date
+        Text valuation_method
+        Date next_valuation_date
+        Decimal regulatory_haircut_pct
+        Decimal own_estimate_haircut
+        Decimal adjusted_value
+        Text country_location
+        Text legal_charge_type
+        Text registration_number
+        Text collateral_status
+        Date pledge_date
+        Text release_date
+        Text source_system
+    }
+    COLLATERAL_ALLOCATION {
+        Identifier allocation_id PK
+        Identifier collateral_id FK
+        Identifier exposure_id FK
+        Decimal allocated_value
+        Decimal allocation_pct
+        Integer seniority_rank
+        Text allocation_method
+        Date effective_date
+        Date expiry_date
+        Boolean is_active
+        Text source_system
+    }
+    CREDIT_EVENT {
+        Identifier event_id PK
+        Identifier customer_id FK
+        Identifier exposure_id FK
+        Text event_type
+        Text restructure_type
+        Text default_definition
+        Date event_date
+        Date identification_date
+        Date resolution_date
+        Integer days_past_due
+        Decimal past_due_amount
+        Decimal exposure_at_event
+        Boolean concession_flag
+        Decimal recovery_amount
+        Decimal loss_amount
+        Text event_status
+        Text source_system
+    }
+    CREDIT_EXPOSURE {
+        Identifier exposure_id PK
+        Identifier customer_id FK
+        Identifier facility_id FK
+        Text exposure_reference
+        Text product_type
+        Text product_sub_type
+        Text asset_class
+        Text collateral_type
+        Text currency
+        Decimal original_amount
+        Decimal outstanding_balance
+        Decimal accrued_interest
+        Decimal undrawn_balance
+        Decimal interest_rate
+        Decimal effective_interest_rate
+        Date origination_date
+        Date maturity_date
+        Date first_payment_date
+        Date last_payment_date
+        Text ifrs9_stage
+        Date stage_change_date
+        Boolean sicr_flag
+        Boolean forbearance_flag
+        Integer days_past_due
+        Decimal ecl_12m
+        Decimal ecl_lifetime
+        Text exposure_status
+        Date write_off_date
+        Decimal write_off_amount
+        Date reporting_date
+        Text source_system
+    }
+    CREDIT_FACILITY {
+        Identifier facility_id PK
+        Identifier customer_id FK
+        Text facility_reference
+        Text facility_type
+        Text sub_product
+        Text currency
+        Text reporting_currency
+        Decimal approved_limit
+        Decimal drawn_amount
+        Decimal undrawn_amount
+        Decimal credit_conversion_factor
+        Decimal contingent_liability_amt
+        Text base_rate_type
+        Decimal margin_rate
+        Decimal effective_rate
+        Date approval_date
+        Date start_date
+        Date expiry_date
+        Date review_date
+        Text facility_status
+        Boolean is_committed
+        Boolean is_syndicated
+        Decimal syndicate_share_pct
+        Text source_system
+    }
+    CUSTOMER {
+        Identifier customer_id PK
+        Text customer_type
+        Text customer_name
+        Text short_name
+        Text industry_code
+        Text industry_desc
+        Text customer_segment
+        Text country_code
+        Text domicile_country
+        Text legal_entity_id
+        Text internal_rating
+        Text external_rating
+        Text rating_agency
+        Text pd_band
+        Boolean is_defaulted
+        Date default_date
+        Boolean watchlist_flag
+        Text relationship_manager
+        Text business_unit
+        Identifier group_parent_id FK
+        Date onboarding_date
+        Date last_review_date
+        Text customer_status
+        Text source_system
+    }
+    RISK_ASSESSMENT {
+        Identifier assessment_id PK
+        Identifier customer_id FK
+        Identifier exposure_id FK
+        Text model_id
+        Text model_name
+        Text model_version
+        Text model_type
+        Text assessment_type
+        Text rating_grade
+        Decimal rating_score
+        Decimal pd_point_estimate
+        Decimal pd_lower_bound
+        Decimal pd_upper_bound
+        Decimal pd_through_the_cycle
+        Decimal pd_point_in_time
+        Text assessed_by
+        Text approved_by
+        Date assessment_date
+        Date valid_from
+        Date valid_to
+        Boolean override_flag
+        Text override_reason
+        Text source_system
+    }
+    RISK_METRIC_SNAPSHOT {
+        Identifier metric_id PK
+        Identifier exposure_id FK
+        Identifier customer_id FK
+        Date reporting_date
+        Decimal pd_value
+        Text pd_type
+        Decimal lgd_value
+        Text lgd_type
+        Decimal ead_value
+        Decimal maturity_years
+        Decimal ecl_12m
+        Decimal ecl_lifetime
+        Decimal ecl_applied
+        Decimal discount_rate
+        Text ifrs9_stage
+        Decimal rwa_amount
+        Decimal capital_requirement
+        Decimal risk_weight_pct
+        Text approach
+        Text pd_model_version
+        Text lgd_model_version
+        Text calculation_run_id
+        Text source_system
+    }
+    CUSTOMER ||--o{ COLLATERAL : "Collateral is pledged by Customer"
+    COLLATERAL ||--o{ COLLATERAL_ALLOCATION : "Collateral Allocation apportions Collateral"
+    CREDIT_EXPOSURE ||--o{ COLLATERAL_ALLOCATION : "Collateral Allocation secures Credit Exposure"
+    CUSTOMER ||--o{ CREDIT_EVENT : "Credit Event is recorded against Customer"
+    CREDIT_EXPOSURE ||--o{ CREDIT_EVENT : "Credit Event affects Credit Exposure"
+    CUSTOMER ||--o{ CREDIT_EXPOSURE : "Credit Exposure is owed by Customer"
+    CREDIT_FACILITY ||--o{ CREDIT_EXPOSURE : "Credit Exposure is drawn under Credit Facility"
+    CUSTOMER ||--o{ CREDIT_FACILITY : "Credit Facility is granted to Customer"
+    CUSTOMER ||--o{ RISK_ASSESSMENT : "Risk Assessment rates Customer"
+    CREDIT_EXPOSURE ||--o{ RISK_ASSESSMENT : "Risk Assessment assesses Credit Exposure"
+    CUSTOMER ||--o{ RISK_METRIC_SNAPSHOT : "Risk Metric Snapshot aggregates to Customer"
+    CREDIT_EXPOSURE ||--o{ RISK_METRIC_SNAPSHOT : "Risk Metric Snapshot measures Credit Exposure"
+    CUSTOMER ||--o{ CUSTOMER : "Customer is a subsidiary of Customer"

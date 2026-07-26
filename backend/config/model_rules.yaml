@@ -1,0 +1,135 @@
+# Rules for the deterministic LDM/CDM generators.
+#
+# These are the judgement calls a language model would otherwise make. Keeping
+# them in configuration rather than in code means they are reviewable by a data
+# architect, and it keeps the generator itself general: any dataset without an
+# entry here still produces a model, just from the defaults.
+#
+# When ANTHROPIC_API_KEY is set, Claude produces the LDM and CDM instead and
+# this file is unused.
+
+# ---------------------------------------------------------------------------
+# Logical type abstraction
+# ---------------------------------------------------------------------------
+# Physical BigQuery type -> logical type. Applied unless a column-specific
+# override below wins.
+logical_types:
+  STRING: Text
+  BYTES: Text
+  INT64: Decimal        # every INT64 in this warehouse is monetary; see overrides
+  INTEGER: Decimal
+  NUMERIC: Decimal
+  BIGNUMERIC: Decimal
+  FLOAT64: Decimal
+  FLOAT: Decimal
+  BOOL: Boolean
+  BOOLEAN: Boolean
+  DATE: Date
+  DATETIME: Date
+  TIMESTAMP: Date
+  TIME: Date
+
+# Column-level overrides, matched on `table.column` or `*.column`.
+# The INT64 default above is Decimal because the overwhelming majority of INT64
+# columns here hold money. These are the genuine counts and codes.
+logical_type_overrides:
+  "*.days_past_due": Integer
+  "*.seniority_rank": Integer
+  "*.num_of_item": Integer
+  "*.model_version": Text
+  # The reference logical model renders the IFRS 9 stage as a string, treating
+  # it as an enumerated category (1/2/3) rather than an arithmetic quantity.
+  # That is the better modelling call and it is preserved here.
+  "*.ifrs9_stage": Text
+
+# Every key column is an Identifier regardless of its physical type.
+key_columns_are_identifiers: true
+
+# ---------------------------------------------------------------------------
+# LDM shaping
+# ---------------------------------------------------------------------------
+ldm:
+  # Dropped from the logical model: they describe the warehouse row, not the
+  # business entity. `source_system` is deliberately kept — lineage is
+  # meaningful to a data steward reading the logical model.
+  drop_columns:
+    - created_at
+    - updated_at
+  entity_name_style: upper_snake   # CREDIT_EXPOSURE, matching the reference
+
+# Business phrasing for relationships, keyed `from_table->to_table`.
+relationship_labels:
+  "credit_facility->customer": "is granted to"
+  "credit_exposure->customer": "is owed by"
+  "credit_exposure->credit_facility": "is drawn under"
+  "collateral->customer": "is pledged by"
+  "collateral_allocation->collateral": "apportions"
+  "collateral_allocation->credit_exposure": "secures"
+  "credit_event->customer": "is recorded against"
+  "credit_event->credit_exposure": "affects"
+  "risk_assessment->customer": "rates"
+  "risk_assessment->credit_exposure": "assesses"
+  "risk_metric_snapshot->customer": "aggregates to"
+  "risk_metric_snapshot->credit_exposure": "measures"
+  "customer->customer": "is a subsidiary of"
+default_relationship_label: "relates to"
+
+# ---------------------------------------------------------------------------
+# CDM concepts
+# ---------------------------------------------------------------------------
+# Concepts are formed by grouping logical entities on their glossary domain.
+# This block names the resulting concept and gives it a business definition;
+# a domain with no entry here falls back to the domain name itself.
+cdm:
+  concepts:
+    Party:
+      name: Customer
+      definition: >-
+        The borrowing party the bank holds credit risk against, including its
+        position within a wider connected-client group.
+      attributes: [Customer Identity, Legal Entity, Segment, Industry, Internal Rating, Default Status]
+    Credit Origination:
+      name: Credit Facility
+      definition: >-
+        The approved lending limit granted to a customer, defining what may be
+        drawn and on what terms.
+      attributes: [Approved Limit, Facility Type, Commitment Status, Pricing, Validity Period]
+    Exposure & Balances:
+      name: Credit Exposure
+      definition: >-
+        The outstanding credit obligation carrying default risk, with its
+        current balance, impairment stage, and lifecycle status.
+      attributes: [Outstanding Balance, Product Type, IFRS 9 Stage, Arrears Status, Maturity]
+    Credit Risk Mitigation:
+      name: Collateral
+      definition: >-
+        Security held against exposures and how its value is apportioned across
+        them, reducing loss given default where regulatory conditions are met.
+      attributes: [Collateral Type, Market Value, Haircut, Eligibility, Allocated Value, Seniority]
+    Risk Measurement:
+      name: Risk Measurement
+      definition: >-
+        The quantification of credit risk — rating grade, probability of
+        default, loss given default, exposure at default, expected credit loss,
+        and the resulting capital requirement.
+      attributes: [Rating Grade, Probability of Default, Loss Given Default, Exposure at Default, Expected Credit Loss, Risk-Weighted Assets]
+    Credit Events:
+      name: Credit Event
+      definition: >-
+        A discrete deterioration or recovery on a customer or exposure —
+        default, delinquency, forbearance, or cure — together with the amounts
+        recovered and lost.
+      attributes: [Event Type, Event Date, Days Past Due, Recovery Amount, Loss Amount, Resolution]
+
+  # Business phrasing for concept-level relationships, keyed `from->to`.
+  relationship_labels:
+    "Credit Facility->Customer": "is granted to"
+    "Credit Exposure->Customer": "is owed by"
+    "Credit Exposure->Credit Facility": "is drawn under"
+    "Collateral->Customer": "is pledged by"
+    "Collateral->Credit Exposure": "secures"
+    "Credit Event->Customer": "is recorded against"
+    "Credit Event->Credit Exposure": "affects"
+    "Risk Measurement->Customer": "rates"
+    "Risk Measurement->Credit Exposure": "measures"
+    "Customer->Customer": "is a subsidiary of"

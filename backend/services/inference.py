@@ -29,6 +29,23 @@ _TABLE_PREFIXES = ("dim_", "fact_", "fct_", "stg_", "staging_", "raw_", "tbl_", 
 # Suffixes that mark a column as a key reference.
 _KEY_SUFFIXES = ("_id", "_key", "_sk", "_fk", "_pk", "_no", "_code")
 
+# Columns that point at another row of the *same* table. These never resolve by
+# name — `group_parent_id` matches no table called `group_parent` — so without a
+# rule of their own, organisational hierarchies vanish from the model entirely.
+_HIERARCHY_STEMS = frozenset(
+    {
+        "parent",
+        "manager",
+        "supervisor",
+        "reports_to",
+        "predecessor",
+        "successor",
+        "master",
+        "root",
+        "owner",
+    }
+)
+
 # Words ending in 's' that are not plurals.
 _NOT_PLURAL_ENDINGS = ("ss", "us", "is", "as", "os")
 
@@ -107,6 +124,18 @@ def strip_key_suffix(column_name: str) -> str | None:
 
 def is_audit_column(name: str) -> bool:
     return bool(_AUDIT_COLUMN_RE.match(name.strip()))
+
+
+def is_hierarchy_stem(stem: str) -> bool:
+    """True when a key-column stem names a relationship to the same entity.
+
+    Matches on whole underscore-separated words so ``group_parent`` and
+    ``manager`` hit, while ``parental_leave_type`` or ``ownership_pct`` do not.
+    """
+    words = set(stem.lower().split("_"))
+    if words & _HIERARCHY_STEMS:
+        return True
+    return stem.lower() in _HIERARCHY_STEMS
 
 
 def type_family(data_type: str) -> str:
@@ -307,6 +336,11 @@ def infer_foreign_keys(
                 continue
 
             target = index.get(base) or index.get(singularize(base))
+            if target is None and is_hierarchy_stem(base):
+                # A hierarchy column points back at its own table: `group_parent_id`
+                # on `customer` is the customer's parent company. It matches no
+                # table by name, so only this rule can find it.
+                target = table
             if target is None:
                 continue
             if target.name == table.name and column.name.lower() in pk_columns:

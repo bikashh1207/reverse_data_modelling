@@ -8,8 +8,8 @@ from fastapi import APIRouter, HTTPException, status
 
 from dependencies import SessionDep, SessionIdDep
 from models.schemas import PDM, PDMGenerateRequest
-from services import bigquery_service
 from services.bigquery_service import BigQueryConnectionError
+from services.pdm_builder import assemble_pdm
 from services.session_store import store
 
 logger = logging.getLogger(__name__)
@@ -28,14 +28,25 @@ async def generate_pdm(
     is what lets the LDM and CDM stages treat it as ground truth.
     """
     try:
-        pdm = bigquery_service.generate_pdm(
-            session.bq_client,
-            request.project_id,
-            request.dataset_id,
-            request.table_ids or None,
+        tables, declared = session.source.introspect(
+            request.project_id, request.dataset_id, request.table_ids or None
         )
     except BigQueryConnectionError as exc:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, str(exc)) from exc
+
+    if not tables:
+        raise HTTPException(
+            status.HTTP_400_BAD_REQUEST,
+            f"No readable tables found in {request.project_id}.{request.dataset_id} "
+            "for the given selection.",
+        )
+
+    pdm = assemble_pdm(
+        tables,
+        declared,
+        project_id=request.project_id,
+        dataset_id=request.dataset_id,
+    )
 
     store.save_model(session_id, "pdm", pdm.model_dump(mode="json"))
     logger.info(

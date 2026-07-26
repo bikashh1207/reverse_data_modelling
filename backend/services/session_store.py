@@ -33,7 +33,10 @@ from typing import Any, Iterator, Literal
 
 from config import settings
 
-ArtifactKind = Literal["pdm", "ldm", "cdm"]
+# "glossary_columns" holds the column-level glossary. It lives alongside the
+# models rather than in the `glossary` table because that table is keyed by
+# business term, and a column glossary is keyed by (table, column).
+ArtifactKind = Literal["pdm", "ldm", "cdm", "glossary_columns"]
 
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS sessions (
@@ -75,11 +78,22 @@ class SessionContext:
     service_account_email: str
     created_at: datetime
     expires_at: datetime
-    bq_client: Any  # google.cloud.bigquery.Client, or a test double
+    source: Any  # services.schema_source.SchemaSource
+    # Present only for BigQuery-backed sessions; a DDL session has no client.
+    bq_client: Any = None
 
     @property
     def is_expired(self) -> bool:
         return _utcnow() >= self.expires_at
+
+    @property
+    def source_kind(self) -> str:
+        return str(getattr(self.source, "kind", "unknown"))
+
+    @property
+    def requires_credentials(self) -> bool:
+        """A DDL session holds no secrets, so expiry is a convenience, not a control."""
+        return self.source_kind == "bigquery"
 
 
 @dataclass
@@ -127,9 +141,10 @@ class SessionStore:
     def create(
         self,
         *,
-        bq_client: Any,
+        source: Any,
         project_id: str,
         service_account_email: str,
+        bq_client: Any = None,
     ) -> SessionContext:
         now = _utcnow()
         context = SessionContext(
@@ -138,6 +153,7 @@ class SessionStore:
             service_account_email=service_account_email,
             created_at=now,
             expires_at=now + self._ttl,
+            source=source,
             bq_client=bq_client,
         )
         with self._lock:

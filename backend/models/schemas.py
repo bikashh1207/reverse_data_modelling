@@ -228,6 +228,49 @@ class CDM(WireModel):
 # ---------------------------------------------------------------------------
 
 
+class GlossaryColumnEntry(WireModel):
+    """One row of a column-level data glossary.
+
+    Field names and order match the ``data_glossary`` table in the warehouse
+    DDL exactly, so a glossary produced here can be loaded straight back.
+
+    A row with an empty ``physical_column`` describes the *entity* rather than
+    a column; ``regulatory_tag`` carries the business domain on those rows.
+    """
+
+    table_name: str
+    physical_column: str = ""
+    data_type: str = ""
+    is_nullable: str = ""
+    business_entity: str = ""
+    business_term: str = ""
+    regulatory_tag: str = ""
+    confidence: str = ""
+    source_of_definition: str = ""
+    definition: str = ""
+    open_question: str = ""
+
+    @field_validator("*", mode="before")
+    @classmethod
+    def _blank_none(cls, value: Any) -> str:
+        if value is None:
+            return ""
+        return str(value).strip()
+
+    @property
+    def is_entity_row(self) -> bool:
+        return not self.physical_column
+
+    @property
+    def nullable(self) -> bool:
+        """Optionality, defaulting to nullable when unstated.
+
+        Assuming NOT NULL from silence would render optional relationships as
+        mandatory in the diagram, which is the more misleading error.
+        """
+        return self.is_nullable.strip().upper() not in {"NO", "N", "FALSE", "0", "REQUIRED"}
+
+
 class GlossaryTerm(WireModel):
     term: str
     definition: str = ""
@@ -301,6 +344,29 @@ class PDMGenerateRequest(WireModel):
         default_factory=list,
         description="Empty means every table in the dataset.",
     )
+
+
+class GlossaryUploadResponse(WireModel):
+    shape: Literal["column", "term"]
+    rows_read: int
+    terms_stored: int
+    columns_stored: int
+    entities_covered: list[str] = Field(default_factory=list)
+    warnings: list[str] = Field(default_factory=list)
+
+
+class GlossaryManualRequest(WireModel):
+    terms: list[GlossaryTerm] = Field(default_factory=list)
+    columns: list[GlossaryColumnEntry] = Field(default_factory=list)
+    replace: bool = Field(
+        default=False, description="Replace the stored glossary rather than merging into it."
+    )
+
+
+class GlossaryView(WireModel):
+    terms: list[GlossaryTerm] = Field(default_factory=list)
+    columns: list[GlossaryColumnEntry] = Field(default_factory=list)
+    open_questions: list[GlossaryColumnEntry] = Field(default_factory=list)
 
 
 class SessionStatus(WireModel):

@@ -1,0 +1,164 @@
+{
+  "model_type": "CDM",
+  "generated_at": "2026-07-26T19:02:58.027600Z",
+  "concepts": [
+    {
+      "name": "Credit Event",
+      "definition": "A discrete deterioration or recovery on a customer or exposure \u2014 default, delinquency, forbearance, or cure \u2014 together with the amounts recovered and lost.",
+      "domain": "Credit Events",
+      "attributes": [
+        "Event Type",
+        "Event Date",
+        "Days Past Due",
+        "Recovery Amount",
+        "Loss Amount",
+        "Resolution"
+      ],
+      "source_entities": [
+        "CREDIT_EVENT"
+      ]
+    },
+    {
+      "name": "Credit Facility",
+      "definition": "The approved lending limit granted to a customer, defining what may be drawn and on what terms.",
+      "domain": "Credit Origination",
+      "attributes": [
+        "Approved Limit",
+        "Facility Type",
+        "Commitment Status",
+        "Pricing",
+        "Validity Period"
+      ],
+      "source_entities": [
+        "CREDIT_FACILITY"
+      ]
+    },
+    {
+      "name": "Collateral",
+      "definition": "Security held against exposures and how its value is apportioned across them, reducing loss given default where regulatory conditions are met.",
+      "domain": "Credit Risk Mitigation",
+      "attributes": [
+        "Collateral Type",
+        "Market Value",
+        "Haircut",
+        "Eligibility",
+        "Allocated Value",
+        "Seniority"
+      ],
+      "source_entities": [
+        "COLLATERAL",
+        "COLLATERAL_ALLOCATION"
+      ]
+    },
+    {
+      "name": "Credit Exposure",
+      "definition": "The outstanding credit obligation carrying default risk, with its current balance, impairment stage, and lifecycle status.",
+      "domain": "Exposure & Balances",
+      "attributes": [
+        "Outstanding Balance",
+        "Product Type",
+        "IFRS 9 Stage",
+        "Arrears Status",
+        "Maturity"
+      ],
+      "source_entities": [
+        "CREDIT_EXPOSURE"
+      ]
+    },
+    {
+      "name": "Customer",
+      "definition": "The borrowing party the bank holds credit risk against, including its position within a wider connected-client group.",
+      "domain": "Party",
+      "attributes": [
+        "Customer Identity",
+        "Legal Entity",
+        "Segment",
+        "Industry",
+        "Internal Rating",
+        "Default Status"
+      ],
+      "source_entities": [
+        "CUSTOMER"
+      ]
+    },
+    {
+      "name": "Risk Measurement",
+      "definition": "The quantification of credit risk \u2014 rating grade, probability of default, loss given default, exposure at default, expected credit loss, and the resulting capital requirement.",
+      "domain": "Risk Measurement",
+      "attributes": [
+        "Rating Grade",
+        "Probability of Default",
+        "Loss Given Default",
+        "Exposure at Default",
+        "Expected Credit Loss",
+        "Risk-Weighted Assets"
+      ],
+      "source_entities": [
+        "RISK_ASSESSMENT",
+        "RISK_METRIC_SNAPSHOT"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "from": "Collateral",
+      "to": "Customer",
+      "label": "is pledged by",
+      "cardinality": "1:N"
+    },
+    {
+      "from": "Collateral",
+      "to": "Credit Exposure",
+      "label": "secures",
+      "cardinality": "1:N"
+    },
+    {
+      "from": "Credit Event",
+      "to": "Customer",
+      "label": "is recorded against",
+      "cardinality": "1:N"
+    },
+    {
+      "from": "Credit Event",
+      "to": "Credit Exposure",
+      "label": "affects",
+      "cardinality": "1:N"
+    },
+    {
+      "from": "Credit Exposure",
+      "to": "Customer",
+      "label": "is owed by",
+      "cardinality": "1:N"
+    },
+    {
+      "from": "Credit Exposure",
+      "to": "Credit Facility",
+      "label": "is drawn under",
+      "cardinality": "1:N"
+    },
+    {
+      "from": "Credit Facility",
+      "to": "Customer",
+      "label": "is granted to",
+      "cardinality": "1:N"
+    },
+    {
+      "from": "Risk Measurement",
+      "to": "Customer",
+      "label": "rates",
+      "cardinality": "1:N"
+    },
+    {
+      "from": "Risk Measurement",
+      "to": "Credit Exposure",
+      "label": "measures",
+      "cardinality": "1:N"
+    },
+    {
+      "from": "Customer",
+      "to": "Customer",
+      "label": "is a subsidiary of",
+      "cardinality": "1:N"
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+# How each model is drawn.
+#
+# The PDM chart shows a curated subset of columns — the keys plus the columns a
+# reader actually needs to understand the entity — rather than all 20-33. The
+# underlying PDM *data model* still contains every column; this only governs
+# the picture. That distinction matters: the model must stay faithful to the
+# warehouse, while the diagram has to stay legible.
+#
+# An entity with no entry here falls back to showing all of its columns, so the
+# renderer still works on an arbitrary dataset with no configuration at all.
+
+defaults:
+  header_fill: "#e5e7eb"
+  body_fill: "#f9fafb"
+  border: "#6b7280"
+
+palette:
+  blue:   { header: "#bfdbfe", body: "#eff6ff", border: "#60a5fa" }
+  purple: { header: "#ddd6fe", body: "#f5f3ff", border: "#a78bfa" }
+  amber:  { header: "#fde68a", body: "#fffbeb", border: "#fbbf24" }
+  pink:   { header: "#fbcfe8", body: "#fdf2f8", border: "#f472b6" }
+  green:  { header: "#a7f3d0", body: "#ecfdf5", border: "#34d399" }
+  teal:   { header: "#99f6e4", body: "#f0fdfa", border: "#2dd4bf" }
+
+# Logical types render with the short names used in the reference diagram.
+logical_type_display:
+  Text: string
+  Identifier: string
+  Integer: int
+  Decimal: decimal
+  Date: date
+  Boolean: boolean
+
+models:
+  # -----------------------------------------------------------------------
+  pdm:
+    title: "Credit Risk Physical Data Model"
+    cardinality_labels: true      # "1 to many" / "0 to many"
+    entities:
+      credit_event:
+        color: blue
+        grid: [0, 0]
+        columns: [event_id, customer_id, exposure_id, event_type, event_date,
+                  days_past_due, event_status]
+      risk_assessment:
+        color: blue
+        grid: [0, 1]
+        columns: [assessment_id, customer_id, exposure_id, model_name,
+                  pd_point_estimate, rating_grade, assessment_date, valid_from,
+                  valid_to, override_flag]
+      customer:
+        color: pink
+        grid: [0, 2]
+        columns: [customer_id, customer_type, customer_name, country_code,
+                  internal_rating, is_defaulted, default_date, watchlist_flag,
+                  customer_segment, onboarding_date, customer_status]
+      credit_exposure:
+        color: amber
+        grid: [1, 1]
+        columns: [exposure_id, customer_id, facility_id, product_type, currency,
+                  outstanding_balance, ifrs9_stage, sicr_flag, forbearance_flag,
+                  ecl_12m, ecl_lifetime, exposure_status, reporting_date]
+      credit_facility:
+        color: purple
+        grid: [2, 0]
+        columns: [facility_id, customer_id, facility_type, currency,
+                  approved_limit, drawn_amount, facility_status, expiry_date]
+      collateral_allocation:
+        color: pink
+        grid: [2, 1]
+        columns: [allocation_id, collateral_id, exposure_id, allocated_value,
+                  allocation_pct, seniority_rank, effective_date, is_active]
+      risk_metric_snapshot:
+        color: purple
+        grid: [2, 2]
+        columns: [metric_id, exposure_id, customer_id, reporting_date, pd_value,
+                  lgd_value, ead_value, ecl_applied, rwa_amount, ifrs9_stage,
+                  approach]
+      collateral:
+        color: green
+        grid: [3, 1]
+        columns: [collateral_id, customer_id, collateral_type, currency,
+                  market_value, valuation_date, regulatory_haircut_pct,
+                  adjusted_value, collateral_status]
+
+  # -----------------------------------------------------------------------
+  # The logical model shows every business attribute, so no column lists are
+  # given — only placement and colour.
+  ldm:
+    title: "Credit Risk Logical Data Model"
+    cardinality_labels: false     # edges are labelled with the attribute name
+    entities:
+      CREDIT_EVENT:          { color: pink,   grid: [0, 0] }
+      RISK_ASSESSMENT:       { color: blue,   grid: [0, 1] }
+      CUSTOMER:              { color: pink,   grid: [0, 2] }
+      CREDIT_EXPOSURE:       { color: purple, grid: [1, 1] }
+      CREDIT_FACILITY:       { color: blue,   grid: [2, 0] }
+      COLLATERAL_ALLOCATION: { color: green,  grid: [2, 1] }
+      RISK_METRIC_SNAPSHOT:  { color: purple, grid: [2, 2] }
+      COLLATERAL:            { color: amber,  grid: [3, 1] }
+
+  # -----------------------------------------------------------------------
+  cdm:
+    title: "Credit Risk Conceptual Data Model"
+    cardinality_labels: true
+    entities:
+      Customer:         { color: pink,   grid: [0, 1] }
+      Credit Facility:  { color: blue,   grid: [1, 0] }
+      Credit Exposure:  { color: amber,  grid: [1, 1] }
+      Credit Event:     { color: teal,   grid: [1, 2] }
+      Collateral:       { color: green,  grid: [2, 0] }
+      Risk Measurement: { color: purple, grid: [2, 2] }

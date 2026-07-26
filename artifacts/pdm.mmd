@@ -1,0 +1,219 @@
+erDiagram
+    collateral {
+        STRING collateral_id PK
+        STRING customer_id FK
+        STRING collateral_reference
+        STRING collateral_type
+        STRING collateral_sub_type
+        STRING basel_collateral_class
+        BOOL eligibility_flag
+        STRING currency
+        INT64 original_value
+        INT64 market_value
+        DATE valuation_date
+        STRING valuation_method
+        DATE next_valuation_date
+        FLOAT64 regulatory_haircut_pct
+        FLOAT64 own_estimate_haircut
+        INT64 adjusted_value
+        STRING country_location
+        STRING legal_charge_type
+        STRING registration_number
+        STRING collateral_status
+        DATE pledge_date
+        STRING release_date
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+        STRING source_system
+    }
+    collateral_allocation {
+        STRING allocation_id PK
+        STRING collateral_id FK
+        STRING exposure_id FK
+        INT64 allocated_value
+        FLOAT64 allocation_pct
+        INT64 seniority_rank
+        STRING allocation_method
+        DATE effective_date
+        DATE expiry_date
+        BOOL is_active
+        TIMESTAMP created_at
+        STRING source_system
+    }
+    credit_event {
+        STRING event_id PK
+        STRING customer_id FK
+        STRING exposure_id FK
+        STRING event_type
+        STRING restructure_type
+        STRING default_definition
+        DATE event_date
+        DATE identification_date
+        DATE resolution_date
+        INT64 days_past_due
+        INT64 past_due_amount
+        INT64 exposure_at_event
+        BOOL concession_flag
+        INT64 recovery_amount
+        INT64 loss_amount
+        STRING event_status
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+        STRING source_system
+    }
+    credit_exposure {
+        STRING exposure_id PK
+        STRING customer_id FK
+        STRING facility_id FK
+        STRING exposure_reference
+        STRING product_type
+        STRING product_sub_type
+        STRING asset_class
+        STRING collateral_type
+        STRING currency
+        INT64 original_amount
+        INT64 outstanding_balance
+        INT64 accrued_interest
+        INT64 undrawn_balance
+        FLOAT64 interest_rate
+        FLOAT64 effective_interest_rate
+        DATE origination_date
+        DATE maturity_date
+        DATE first_payment_date
+        DATE last_payment_date
+        INT64 ifrs9_stage
+        DATE stage_change_date
+        BOOL sicr_flag
+        BOOL forbearance_flag
+        INT64 days_past_due
+        INT64 ecl_12m
+        INT64 ecl_lifetime
+        STRING exposure_status
+        DATE write_off_date
+        INT64 write_off_amount
+        DATE reporting_date
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+        STRING source_system
+    }
+    credit_facility {
+        STRING facility_id PK
+        STRING customer_id FK
+        STRING facility_reference
+        STRING facility_type
+        STRING sub_product
+        STRING currency
+        STRING reporting_currency
+        INT64 approved_limit
+        INT64 drawn_amount
+        INT64 undrawn_amount
+        FLOAT64 credit_conversion_factor
+        INT64 contingent_liability_amt
+        STRING base_rate_type
+        FLOAT64 margin_rate
+        FLOAT64 effective_rate
+        DATE approval_date
+        DATE start_date
+        DATE expiry_date
+        DATE review_date
+        STRING facility_status
+        BOOL is_committed
+        BOOL is_syndicated
+        FLOAT64 syndicate_share_pct
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+        STRING source_system
+    }
+    customer {
+        STRING customer_id PK
+        STRING customer_type
+        STRING customer_name
+        STRING short_name
+        STRING industry_code
+        STRING industry_desc
+        STRING customer_segment
+        STRING country_code
+        STRING domicile_country
+        STRING legal_entity_id
+        STRING internal_rating
+        STRING external_rating
+        STRING rating_agency
+        STRING pd_band
+        BOOL is_defaulted
+        DATE default_date
+        BOOL watchlist_flag
+        STRING relationship_manager
+        STRING business_unit
+        STRING group_parent_id FK
+        DATE onboarding_date
+        DATE last_review_date
+        STRING customer_status
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+        STRING source_system
+    }
+    risk_assessment {
+        STRING assessment_id PK
+        STRING customer_id FK
+        STRING exposure_id FK
+        STRING model_id
+        STRING model_name
+        FLOAT64 model_version
+        STRING model_type
+        STRING assessment_type
+        STRING rating_grade
+        FLOAT64 rating_score
+        FLOAT64 pd_point_estimate
+        FLOAT64 pd_lower_bound
+        FLOAT64 pd_upper_bound
+        FLOAT64 pd_through_the_cycle
+        FLOAT64 pd_point_in_time
+        STRING assessed_by
+        STRING approved_by
+        DATE assessment_date
+        DATE valid_from
+        DATE valid_to
+        BOOL override_flag
+        STRING override_reason
+        TIMESTAMP created_at
+        STRING source_system
+    }
+    risk_metric_snapshot {
+        STRING metric_id PK
+        STRING exposure_id FK
+        STRING customer_id FK
+        DATE reporting_date
+        FLOAT64 pd_value
+        STRING pd_type
+        FLOAT64 lgd_value
+        STRING lgd_type
+        INT64 ead_value
+        FLOAT64 maturity_years
+        INT64 ecl_12m
+        INT64 ecl_lifetime
+        INT64 ecl_applied
+        FLOAT64 discount_rate
+        INT64 ifrs9_stage
+        INT64 rwa_amount
+        INT64 capital_requirement
+        FLOAT64 risk_weight_pct
+        STRING approach
+        STRING pd_model_version
+        STRING lgd_model_version
+        STRING calculation_run_id
+        TIMESTAMP created_at
+        STRING source_system
+    }
+    customer ||--o{ collateral : "customer_id"
+    collateral ||--o{ collateral_allocation : "collateral_id"
+    credit_exposure ||--o{ collateral_allocation : "exposure_id"
+    customer ||--o{ credit_event : "customer_id"
+    credit_exposure ||--o{ credit_event : "exposure_id"
+    customer ||--o{ credit_exposure : "customer_id"
+    credit_facility ||--o{ credit_exposure : "facility_id"
+    customer ||--o{ credit_facility : "customer_id"
+    customer ||--o{ risk_assessment : "customer_id"
+    credit_exposure ||--o{ risk_assessment : "exposure_id"
+    customer ||--o{ risk_metric_snapshot : "customer_id"
+    credit_exposure ||--o{ risk_metric_snapshot : "exposure_id"
+    customer ||--o{ customer : "group_parent_id"

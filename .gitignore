@@ -22,7 +22,11 @@ venv/
 htmlcov/
 
 # --- Runtime state ---
-backend/data/
+# backend/data/ holds source artifacts (the DDL and the glossary) as well as the
+# session database, so only the database itself is excluded.
+backend/data/*.db
+backend/data/*.db-wal
+backend/data/*.db-shm
 backend/logs/
 *.db
 *.db-wal
