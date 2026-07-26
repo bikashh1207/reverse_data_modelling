@@ -54,9 +54,27 @@ The demo dataset is a retail-banking credit-risk warehouse: `customer`,
 | 3 | LDM + CDM generation — Claude with a deterministic fallback | ✅ Done |
 | 4 | DDL source adapter, ER chart rendering (SVG/PNG/PDF/Mermaid) | ✅ Done |
 | 5 | Export endpoints (YAML, ZIP, PDF), synthetic demo data, data profiling | ✅ Done |
-| 6 | React frontend with React Flow diagrams | ⏳ Not started |
+| 6 | React frontend: four pages, React Flow diagrams, exports | ✅ Done |
 
 ---
+
+## Quick start (full stack)
+
+```bash
+# backend
+cd backend && python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn main:app --reload            # http://localhost:8000/docs
+
+# frontend, in a second shell
+cd frontend && npm install
+npm run dev                          # http://localhost:5173
+```
+
+The frontend proxies `/api` to the backend, so there is nothing else to configure.
+Upload `backend/data/ddl/credit_risk.sql` on the Connect page and
+`backend/data/glossary/credit_risk_glossary.csv` on the Glossary page to reach a
+complete set of models without a GCP account or an API key.
 
 ## Quick start (backend)
 
@@ -188,6 +206,16 @@ backend/
 │   └── glossary/            Curated definitions + generated CSV
 ├── routers/                 connection, glossary, pdm, models, charts, profile, export
 └── tests/                   272 offline tests
+frontend/
+├── src/
+│   ├── pages/               ConnectionPage, GlossaryPage, ModelPage, ExportPage
+│   ├── components/          ERDiagram (React Flow), EntityNode, GlossaryTable,
+│   │                        ModelPanel, ExportPanel, DetailSidebar, FileDrop
+│   ├── lib/                 model -> graph normalisation, dagre layout, client PDF
+│   ├── services/api.js      Axios client, session header, downloads
+│   └── state/               Session and model context
+├── e2e/smoke.mjs            Playwright walk-through of all four pages
+└── tailwind.config.js
 scripts/
 ├── demo.py                  End-to-end offline pipeline -> artifacts/
 ├── generate_demo_data.py    Synthetic credit-risk data + bq_load.sh
@@ -303,6 +331,25 @@ clean dataset.
 ```bash
 cd backend && pytest
 ```
+
+## Frontend
+
+Four pages, in pipeline order: **Connect** (source upload, project/dataset/table
+selection), **Glossary** (upload, manual entry, API status), **Models** (PDM/LDM/CDM
+tabs with a progress-tracked "Generate all"), **Export** (per-model preview and
+download, plus a ZIP of everything).
+
+Each model is drawn two ways, because neither replaces the other. The **interactive**
+view is React Flow with dagre layout, crow's-foot markers, a minimap, and a detail
+sidebar carrying the full attribute list and any profiling findings for the selected
+entity. The **reference** view is the server-rendered SVG, laid out to match the
+supplied reference diagrams — that is the one that goes in a document.
+
+Entity cards deliberately show only the first few attributes. A card showing all
+thirty is unreadable at the zoom level where the relationships are visible, and the
+full list is one click away.
+
+See `frontend/README.md` for the dev server, the proxy, and the end-to-end test.
 
 ## API
 
