@@ -52,15 +52,18 @@ class RelationshipType(str, Enum):
 
 
 class KeyProvenance(str, Enum):
-    """How a key was determined.
+    """How a key or a constraint was established.
 
-    ``DECLARED`` comes from BigQuery's INFORMATION_SCHEMA constraint tables and
-    is authoritative. ``HEURISTIC`` comes from column-name matching and is a
-    guess — the UI surfaces the difference so nobody mistakes one for the other.
+    ``DECLARED`` comes from BigQuery's INFORMATION_SCHEMA constraint tables.
+    ``HEURISTIC`` comes from column-name matching and is a guess.
+    ``PROFILED`` comes from the data itself and outranks both — a declared
+    constraint in BigQuery is ``NOT ENFORCED``, so it records an intention,
+    whereas a profile records what is actually true of the rows.
     """
 
     DECLARED = "declared"
     HEURISTIC = "heuristic"
+    PROFILED = "profiled"
 
 
 class LogicalType(str, Enum):
@@ -344,6 +347,136 @@ class PDMGenerateRequest(WireModel):
         default_factory=list,
         description="Empty means every table in the dataset.",
     )
+
+
+class Severity(str, Enum):
+    ERROR = "error"
+    WARNING = "warning"
+    INFO = "info"
+
+
+class ColumnProfile(WireModel):
+    table: str
+    column: str
+    row_count: int = 0
+    null_count: int = 0
+    distinct_count: int | None = None
+
+    @property
+    def null_fraction(self) -> float:
+        return (self.null_count / self.row_count) if self.row_count else 0.0
+
+    @property
+    def observed_nullable(self) -> bool:
+        """Nulls were actually seen, which settles the question.
+
+        The converse does not hold: seeing no nulls does not establish a NOT
+        NULL constraint, only that this snapshot happened to have none.
+        """
+        return self.null_count > 0
+
+
+class KeyProfile(WireModel):
+    table: str
+    columns: list[str] = Field(default_factory=list)
+    row_count: int = 0
+    distinct_count: int = 0
+
+    @property
+    def duplicate_count(self) -> int:
+        return max(0, self.row_count - self.distinct_count)
+
+    @property
+    def is_unique(self) -> bool:
+        return self.duplicate_count == 0
+
+
+class RelationshipProfile(WireModel):
+    from_entity: str
+    from_column: str
+    to_entity: str
+    to_column: str
+    child_row_count: int = 0
+    null_count: int = 0
+    orphan_count: int = 0
+    max_children_per_parent: int = 0
+
+    @property
+    def is_valid(self) -> bool:
+        return self.orphan_count == 0
+
+    @property
+    def observed_type(self) -> RelationshipType:
+        if self.max_children_per_parent <= 1:
+            return RelationshipType.ONE_TO_ONE
+        return RelationshipType.ONE_TO_MANY
+
+
+class ProfileFinding(WireModel):
+    severity: Severity
+    target: str
+    message: str
+
+
+class ProfileReport(WireModel):
+    model_type: Literal["PROFILE"] = "PROFILE"
+    generated_at: datetime | None = None
+    source: str = Field(default="", description="Where the data was read from.")
+    row_counts: dict[str, int] = Field(default_factory=dict)
+    columns: list[ColumnProfile] = Field(default_factory=list)
+    keys: list[KeyProfile] = Field(default_factory=list)
+    relationships: list[RelationshipProfile] = Field(default_factory=list)
+    findings: list[ProfileFinding] = Field(default_factory=list)
+
+    def column(self, table: str, column: str) -> ColumnProfile | None:
+        lowered = (table.casefold(), column.casefold())
+        return next(
+            (c for c in self.columns if (c.table.casefold(), c.column.casefold()) == lowered), None
+        )
+
+    def relationship(self, table: str, column: str) -> RelationshipProfile | None:
+        lowered = (table.casefold(), column.casefold())
+        return next(
+            (
+                r
+                for r in self.relationships
+                if (r.from_entity.casefold(), r.from_column.casefold()) == lowered
+            ),
+            None,
+        )
+
+
+class ProfileRequest(WireModel):
+    project_id: str | None = None
+    dataset_id: str | None = None
+    table_ids: list[str] = Field(default_factory=list)
+    sample_size: int | None = Field(
+        default=None, description="Row cap per table. Omit to profile everything."
+    )
+    csv_directory: str | None = Field(
+        default=None,
+        description=(
+            "Directory of CSVs to profile instead of the warehouse. Resolved "
+            "beneath the backend data directory; paths outside it are rejected."
+        ),
+    )
+    apply_to_pdm: bool = Field(
+        default=True,
+        description="Annotate the stored PDM with observed row counts and nullability.",
+    )
+
+
+class ProfileEstimate(WireModel):
+    """What a BigQuery profiling run is expected to cost before it is run."""
+
+    source: str = ""
+    table_count: int = 0
+    query_count: int = 0
+    estimated_bytes_scanned: int | None = Field(
+        default=None,
+        description="None when the source has no query cost, such as local CSVs.",
+    )
+    note: str = ""
 
 
 class GlossaryUploadResponse(WireModel):

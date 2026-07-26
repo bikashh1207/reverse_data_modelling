@@ -1,0 +1,1686 @@
+model_type: PDM
+project_id: automated-data-modeling
+dataset_id: reverse_data_modelling_poc
+generated_at: '2026-07-26T19:49:15.695741Z'
+entities:
+- name: collateral
+  schema: reverse_data_modelling_poc
+  columns:
+  - name: collateral_id
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: true
+    is_foreign_key: false
+    references: null
+    description: Collateral pledged against credit exposures — Basel III LGD mitigation
+    key_provenance: declared
+  - name: customer_id
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: true
+    references:
+      table: customer
+      column: customer_id
+    description: null
+    key_provenance: declared
+  - name: collateral_reference
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: collateral_type
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: collateral_sub_type
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: basel_collateral_class
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: eligibility_flag
+    data_type: BOOL
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: currency
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: original_value
+    data_type: INT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: market_value
+    data_type: INT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: valuation_date
+    data_type: DATE
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: valuation_method
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: next_valuation_date
+    data_type: DATE
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: regulatory_haircut_pct
+    data_type: FLOAT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: own_estimate_haircut
+    data_type: FLOAT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: adjusted_value
+    data_type: INT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: country_location
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: legal_charge_type
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: registration_number
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: collateral_status
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: pledge_date
+    data_type: DATE
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: release_date
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: created_at
+    data_type: TIMESTAMP
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: updated_at
+    data_type: TIMESTAMP
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: source_system
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  partition_column: null
+  clustering_fields: []
+  row_count: 375
+  last_modified: null
+  is_junction: false
+- name: collateral_allocation
+  schema: reverse_data_modelling_poc
+  columns:
+  - name: allocation_id
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: true
+    is_foreign_key: false
+    references: null
+    description: Collateral-to-exposure allocation — resolves M:M relationship
+    key_provenance: declared
+  - name: collateral_id
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: true
+    references:
+      table: collateral
+      column: collateral_id
+    description: null
+    key_provenance: declared
+  - name: exposure_id
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: true
+    references:
+      table: credit_exposure
+      column: exposure_id
+    description: null
+    key_provenance: declared
+  - name: allocated_value
+    data_type: INT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: allocation_pct
+    data_type: FLOAT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: seniority_rank
+    data_type: INT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: allocation_method
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: effective_date
+    data_type: DATE
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: expiry_date
+    data_type: DATE
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: is_active
+    data_type: BOOL
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: created_at
+    data_type: TIMESTAMP
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: source_system
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  partition_column: null
+  clustering_fields: []
+  row_count: 415
+  last_modified: null
+  is_junction: false
+- name: credit_event
+  schema: reverse_data_modelling_poc
+  columns:
+  - name: event_id
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: true
+    is_foreign_key: false
+    references: null
+    description: Credit events — default, delinquency, restructuring, watchlist
+    key_provenance: declared
+  - name: customer_id
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: true
+    references:
+      table: customer
+      column: customer_id
+    description: null
+    key_provenance: declared
+  - name: exposure_id
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: true
+    references:
+      table: credit_exposure
+      column: exposure_id
+    description: null
+    key_provenance: profiled
+  - name: event_type
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: restructure_type
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: default_definition
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: event_date
+    data_type: DATE
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: identification_date
+    data_type: DATE
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: resolution_date
+    data_type: DATE
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: days_past_due
+    data_type: INT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: past_due_amount
+    data_type: INT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: exposure_at_event
+    data_type: INT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: concession_flag
+    data_type: BOOL
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: recovery_amount
+    data_type: INT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: loss_amount
+    data_type: INT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: event_status
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: created_at
+    data_type: TIMESTAMP
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: updated_at
+    data_type: TIMESTAMP
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: source_system
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  partition_column: null
+  clustering_fields: []
+  row_count: 118
+  last_modified: null
+  is_junction: false
+- name: credit_exposure
+  schema: reverse_data_modelling_poc
+  columns:
+  - name: exposure_id
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: true
+    is_foreign_key: false
+    references: null
+    description: Credit exposure — all drawn credit products; IFRS 9 staging
+    key_provenance: declared
+  - name: customer_id
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: true
+    references:
+      table: customer
+      column: customer_id
+    description: null
+    key_provenance: declared
+  - name: facility_id
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: true
+    references:
+      table: credit_facility
+      column: facility_id
+    description: null
+    key_provenance: profiled
+  - name: exposure_reference
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: product_type
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: product_sub_type
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: asset_class
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: collateral_type
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: currency
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: original_amount
+    data_type: INT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: outstanding_balance
+    data_type: INT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: accrued_interest
+    data_type: INT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: undrawn_balance
+    data_type: INT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: interest_rate
+    data_type: FLOAT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: effective_interest_rate
+    data_type: FLOAT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: origination_date
+    data_type: DATE
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: maturity_date
+    data_type: DATE
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: first_payment_date
+    data_type: DATE
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: last_payment_date
+    data_type: DATE
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: ifrs9_stage
+    data_type: INT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: stage_change_date
+    data_type: DATE
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: sicr_flag
+    data_type: BOOL
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: forbearance_flag
+    data_type: BOOL
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: days_past_due
+    data_type: INT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: ecl_12m
+    data_type: INT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: ecl_lifetime
+    data_type: INT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: exposure_status
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: write_off_date
+    data_type: DATE
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: write_off_amount
+    data_type: INT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: reporting_date
+    data_type: DATE
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: created_at
+    data_type: TIMESTAMP
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: updated_at
+    data_type: TIMESTAMP
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: source_system
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  partition_column: null
+  clustering_fields: []
+  row_count: 935
+  last_modified: null
+  is_junction: false
+- name: credit_facility
+  schema: reverse_data_modelling_poc
+  columns:
+  - name: facility_id
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: true
+    is_foreign_key: false
+    references: null
+    description: Approved credit facility — approved limit framework per customer
+    key_provenance: declared
+  - name: customer_id
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: true
+    references:
+      table: customer
+      column: customer_id
+    description: null
+    key_provenance: declared
+  - name: facility_reference
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: facility_type
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: sub_product
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: currency
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: reporting_currency
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: approved_limit
+    data_type: INT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: drawn_amount
+    data_type: INT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: undrawn_amount
+    data_type: INT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: credit_conversion_factor
+    data_type: FLOAT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: contingent_liability_amt
+    data_type: INT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: base_rate_type
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: margin_rate
+    data_type: FLOAT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: effective_rate
+    data_type: FLOAT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: approval_date
+    data_type: DATE
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: start_date
+    data_type: DATE
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: expiry_date
+    data_type: DATE
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: review_date
+    data_type: DATE
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: facility_status
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: is_committed
+    data_type: BOOL
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: is_syndicated
+    data_type: BOOL
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: syndicate_share_pct
+    data_type: FLOAT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: created_at
+    data_type: TIMESTAMP
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: updated_at
+    data_type: TIMESTAMP
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: source_system
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  partition_column: null
+  clustering_fields: []
+  row_count: 721
+  last_modified: null
+  is_junction: false
+- name: customer
+  schema: reverse_data_modelling_poc
+  columns:
+  - name: customer_id
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: true
+    is_foreign_key: false
+    references: null
+    description: Unique Identifier for a customer or party
+    key_provenance: declared
+  - name: customer_type
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: customer_name
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: short_name
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: industry_code
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: industry_desc
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: customer_segment
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: country_code
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: domicile_country
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: legal_entity_id
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: internal_rating
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: external_rating
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: rating_agency
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: pd_band
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: is_defaulted
+    data_type: BOOL
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: default_date
+    data_type: DATE
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: watchlist_flag
+    data_type: BOOL
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: relationship_manager
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: business_unit
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: group_parent_id
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: true
+    references:
+      table: customer
+      column: customer_id
+    description: null
+    key_provenance: profiled
+  - name: onboarding_date
+    data_type: DATE
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: last_review_date
+    data_type: DATE
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: customer_status
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: created_at
+    data_type: TIMESTAMP
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: updated_at
+    data_type: TIMESTAMP
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: source_system
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  partition_column: null
+  clustering_fields: []
+  row_count: 503
+  last_modified: null
+  is_junction: false
+- name: risk_assessment
+  schema: reverse_data_modelling_poc
+  columns:
+  - name: assessment_id
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: true
+    is_foreign_key: false
+    references: null
+    description: Risk assessment — IRB PD model outputs and scorecard results per customer
+    key_provenance: declared
+  - name: customer_id
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: true
+    references:
+      table: customer
+      column: customer_id
+    description: null
+    key_provenance: declared
+  - name: exposure_id
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: true
+    references:
+      table: credit_exposure
+      column: exposure_id
+    description: null
+    key_provenance: profiled
+  - name: model_id
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: model_name
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: model_version
+    data_type: FLOAT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: model_type
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: assessment_type
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: rating_grade
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: rating_score
+    data_type: FLOAT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: pd_point_estimate
+    data_type: FLOAT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: pd_lower_bound
+    data_type: FLOAT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: pd_upper_bound
+    data_type: FLOAT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: pd_through_the_cycle
+    data_type: FLOAT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: pd_point_in_time
+    data_type: FLOAT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: assessed_by
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: approved_by
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: assessment_date
+    data_type: DATE
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: valid_from
+    data_type: DATE
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: valid_to
+    data_type: DATE
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: override_flag
+    data_type: BOOL
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: override_reason
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: created_at
+    data_type: TIMESTAMP
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: source_system
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  partition_column: null
+  clustering_fields: []
+  row_count: 765
+  last_modified: null
+  is_junction: false
+- name: risk_metric_snapshot
+  schema: reverse_data_modelling_poc
+  columns:
+  - name: metric_id
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: true
+    is_foreign_key: false
+    references: null
+    description: Risk metric snapshot — PD/LGD/EAD/ECL/RWA per exposure per reporting period
+    key_provenance: declared
+  - name: exposure_id
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: true
+    references:
+      table: credit_exposure
+      column: exposure_id
+    description: null
+    key_provenance: declared
+  - name: customer_id
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: true
+    references:
+      table: customer
+      column: customer_id
+    description: null
+    key_provenance: declared
+  - name: reporting_date
+    data_type: DATE
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: pd_value
+    data_type: FLOAT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: pd_type
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: lgd_value
+    data_type: FLOAT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: lgd_type
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: ead_value
+    data_type: INT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: maturity_years
+    data_type: FLOAT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: ecl_12m
+    data_type: INT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: ecl_lifetime
+    data_type: INT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: ecl_applied
+    data_type: INT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: discount_rate
+    data_type: FLOAT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: ifrs9_stage
+    data_type: INT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: rwa_amount
+    data_type: INT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: capital_requirement
+    data_type: INT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: risk_weight_pct
+    data_type: FLOAT64
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: approach
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: pd_model_version
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: lgd_model_version
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: calculation_run_id
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: created_at
+    data_type: TIMESTAMP
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  - name: source_system
+    data_type: STRING
+    mode: NULLABLE
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    description: null
+    key_provenance: null
+  partition_column: null
+  clustering_fields: []
+  row_count: 2805
+  last_modified: null
+  is_junction: false
+relationships:
+- from_entity: collateral
+  from_column: customer_id
+  to_entity: customer
+  to_column: customer_id
+  type: one-to-many
+  provenance: declared
+- from_entity: collateral_allocation
+  from_column: collateral_id
+  to_entity: collateral
+  to_column: collateral_id
+  type: one-to-many
+  provenance: declared
+- from_entity: collateral_allocation
+  from_column: exposure_id
+  to_entity: credit_exposure
+  to_column: exposure_id
+  type: one-to-many
+  provenance: declared
+- from_entity: credit_event
+  from_column: customer_id
+  to_entity: customer
+  to_column: customer_id
+  type: one-to-many
+  provenance: declared
+- from_entity: credit_event
+  from_column: exposure_id
+  to_entity: credit_exposure
+  to_column: exposure_id
+  type: one-to-many
+  provenance: declared
+- from_entity: credit_exposure
+  from_column: customer_id
+  to_entity: customer
+  to_column: customer_id
+  type: one-to-many
+  provenance: declared
+- from_entity: credit_exposure
+  from_column: facility_id
+  to_entity: credit_facility
+  to_column: facility_id
+  type: one-to-many
+  provenance: declared
+- from_entity: credit_facility
+  from_column: customer_id
+  to_entity: customer
+  to_column: customer_id
+  type: one-to-many
+  provenance: declared
+- from_entity: risk_assessment
+  from_column: customer_id
+  to_entity: customer
+  to_column: customer_id
+  type: one-to-many
+  provenance: declared
+- from_entity: risk_assessment
+  from_column: exposure_id
+  to_entity: credit_exposure
+  to_column: exposure_id
+  type: one-to-many
+  provenance: declared
+- from_entity: risk_metric_snapshot
+  from_column: customer_id
+  to_entity: customer
+  to_column: customer_id
+  type: one-to-many
+  provenance: declared
+- from_entity: risk_metric_snapshot
+  from_column: exposure_id
+  to_entity: credit_exposure
+  to_column: exposure_id
+  type: one-to-many
+  provenance: declared
+- from_entity: customer
+  from_column: group_parent_id
+  to_entity: customer
+  to_column: customer_id
+  type: one-to-many
+  provenance: heuristic

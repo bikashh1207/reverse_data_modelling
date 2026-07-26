@@ -33,7 +33,9 @@ credit_risk_pdm.svg / .png / .pdf     physical model
 credit_risk_ldm.svg / .png            logical model
 credit_risk_cdm.svg / .png            conceptual model
 credit_risk_glossary.csv              189 column definitions, 8 entities
-{pdm,ldm,cdm}.json  {pdm,ldm,cdm}.mmd  serialised models + Mermaid source
+{pdm,ldm,cdm}.json / .yaml / .mmd     serialised models + Mermaid source
+profile.json                          what the data actually shows
+data_models.zip                       everything above, bundled
 ```
 
 The demo dataset is a retail-banking credit-risk warehouse: `customer`,
@@ -51,7 +53,7 @@ The demo dataset is a retail-banking credit-risk warehouse: `customer`,
 | 2 | Glossary ingestion (CSV/Excel/JSON/manual) + credit-risk glossary | ✅ Done |
 | 3 | LDM + CDM generation — Claude with a deterministic fallback | ✅ Done |
 | 4 | DDL source adapter, ER chart rendering (SVG/PNG/PDF/Mermaid) | ✅ Done |
-| 5 | Export endpoints (YAML, ZIP) and synthetic demo data | ⏳ Not started |
+| 5 | Export endpoints (YAML, ZIP, PDF), synthetic demo data, data profiling | ✅ Done |
 | 6 | React frontend with React Flow diagrams | ⏳ Not started |
 
 ---
@@ -64,7 +66,7 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
 cp .env.example .env          # only needed to enable Claude
-pytest                        # 199 tests, no credentials required
+pytest                        # 272 tests, no credentials required
 uvicorn main:app --reload     # http://localhost:8000/docs
 ```
 
@@ -174,17 +176,21 @@ backend/
 │   ├── model_rules.py       Deterministic LDM/CDM generation
 │   ├── claude_service.py    Claude wrapper: retry, token/latency logging
 │   ├── chart_service.py     SVG + Mermaid ER diagrams
-│   └── render_service.py    SVG -> PNG/PDF via headless Chromium
+│   ├── render_service.py    SVG -> PNG/PDF via headless Chromium
+│   ├── export_service.py    JSON/YAML/Mermaid serialisation + ZIP bundles
+│   └── profiler.py          DataProfiler protocol: BigQuery | CSV
 ├── config/
 │   ├── chart_views.yaml     Per-entity column subset, colour, layout
 │   └── model_rules.yaml     Logical types, relationship phrasing, CDM concepts
 ├── data/
 │   ├── ddl/credit_risk.sql  The warehouse DDL (mojibake repaired)
+│   ├── demo/                Generated CSVs + BigQuery schemas (gitignored)
 │   └── glossary/            Curated definitions + generated CSV
-├── routers/                 connection, glossary, pdm, models, charts
-└── tests/                   199 offline tests
+├── routers/                 connection, glossary, pdm, models, charts, profile, export
+└── tests/                   272 offline tests
 scripts/
 ├── demo.py                  End-to-end offline pipeline -> artifacts/
+├── generate_demo_data.py    Synthetic credit-risk data + bq_load.sh
 └── build_glossary.py        Regenerate the glossary CSV from the DDL
 ```
 
@@ -229,7 +235,8 @@ python scripts/build_glossary.py     # fails if any DDL column lacks a definitio
 | Entities, columns, types | DDL | Structural, so it must not be guessed |
 | Primary and foreign keys | DDL `NOT ENFORCED` constraints | 12 of 13 relationships are declared |
 | `customer.group_parent_id` | Naming heuristic | Not declared; reported as `heuristic` |
-| Optionality ("0 to many") | Glossary `is_nullable` | The DDL declares no `NOT NULL` anywhere |
+| Optionality ("0 to many") | Profile, then glossary `is_nullable` | The DDL declares no `NOT NULL` anywhere |
+| Row counts, orphans, duplicates | Data profiling | The constraints are `NOT ENFORCED`, so they are claims |
 | Business names, domains | Glossary | Judgement, not derivable from a schema |
 | PDM chart column subset | `config/chart_views.yaml` | Legibility is a presentation choice |
 
@@ -241,9 +248,41 @@ annotating the column `facility_id FK nullable`; the reference LDM labels the sa
 and the PDM chart therefore draws "0 to many". Flip `is_nullable` to `NO` for
 `credit_exposure.facility_id` if the mandatory reading is the correct one.
 
+## Data profiling
+
+Every foreign key in the DDL is declared `NOT ENFORCED`: BigQuery accepts the constraint
+and then never validates it. So the PDM's "12 declared foreign keys" is a statement of
+intent, and whether the rows honour it is a separate question — one that matters here,
+since an exposure pointing at a facility that does not exist is a hole in regulatory
+reporting rather than a cosmetic defect.
+
+`services/profiler.py` answers it, with two implementations behind one protocol:
+`CsvProfiler` (pandas, offline) and `BigQueryProfiler` (aggregate SQL, one pass per table
+plus one anti-join per foreign key). It counts nulls per column, duplicates per declared
+key, orphans per foreign key, and children per parent.
+
+**Profiling only ever widens a claim, never narrows one.** Observing nulls proves a
+column is optional; observing none proves only that this snapshot had none. The same
+applies to cardinality: two children under one parent disprove a 1:1 model, while a
+snapshot that happens to be 1:1 does not disprove a 1:N one — that observation is
+reported as a finding and the model is left alone, so the diagram does not depend on
+which day the data was profiled.
+
+Generate the data and run it:
+
+```bash
+python scripts/generate_demo_data.py          # ~6,600 rows across 8 tables
+python scripts/demo.py                        # now profiles and bundles too
+```
+
+The generator plants a known number of defects and records them in `_defects.json`, and
+the tests assert the profiler finds exactly those counts. Without that, a passing profile
+would be indistinguishable from a check that never ran. Use `--no-inject-defects` for a
+clean dataset.
+
 ## Tests
 
-199 tests, no credentials and no network. Two suites:
+272 tests, no credentials and no network. Four suites:
 
 * **Generic inference** against `tests/fixtures/thelook_schema.json`, a recorded schema
   modelled on `bigquery-public-data.thelook_ecommerce` and extended with synthetic
@@ -253,6 +292,13 @@ and the PDM chart therefore draws "0 to many". Flip `is_nullable` to `NO` for
   to something visible in the reference ER diagrams — entity list, relationship
   provenance, the curated PDM column subset, `ifrs9_stage` rendering as a category
   rather than a number, and which foreign keys draw as "0 to many".
+* **Export** (`test_export.py`), where the substance is round-tripping: every model must
+  survive serialise → parse → validate unchanged, in JSON and YAML alike, and the two
+  formats must agree key for key.
+* **Profiling and generated data** (`test_profiler.py`, `test_demo_data.py`), covering
+  the injected-defect counts, the widen-only rule in both directions, the IFRS 9 and
+  Basel arithmetic, and a parity check that the CSV and BigQuery profilers produce
+  identical reports from identical data.
 
 ```bash
 cd backend && pytest
@@ -279,5 +325,11 @@ cd backend && pytest
 | `POST` | `/api/cdm/generate` | Abstract the CDM |
 | `GET`  | `/api/{pdm,ldm,cdm}` | Retrieve a generated model |
 | `GET`  | `/api/charts/{model}` | `?format=svg\|png\|pdf\|mermaid` |
+| `POST` | `/api/profile/run` | Profile the data behind the PDM |
+| `POST` | `/api/profile/estimate` | What that run would scan, without running it |
+| `GET`  | `/api/profile` | The stored profile report |
+| `GET`  | `/api/export/{model}` | `?format=json\|yaml\|mermaid` |
+| `GET`  | `/api/export/all` | ZIP of every model, the glossary, diagrams, and profile |
+| `POST` | `/api/export/pdf` | Render frontend-supplied HTML or SVG to PDF |
 
 Session id goes in the `X-Session-Id` header (an HttpOnly cookie is set as a fallback).

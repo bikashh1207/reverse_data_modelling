@@ -175,3 +175,115 @@ def temp_store(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[None
     store.init_db()
     yield
     store._live.clear()
+
+
+# ---------------------------------------------------------------------------
+# Credit-risk models
+#
+# Built once per test session from the committed DDL and glossary. They are the
+# real artifacts the tool produces, not hand-written stubs, so a test that
+# passes against them is a test that passes against what ships.
+# ---------------------------------------------------------------------------
+
+DDL_PATH = Path(__file__).resolve().parent.parent / "data" / "ddl" / "credit_risk.sql"
+GLOSSARY_PATH = (
+    Path(__file__).resolve().parent.parent / "data" / "glossary" / "credit_risk_glossary.csv"
+)
+
+
+@pytest.fixture(scope="session")
+def credit_risk_glossary() -> tuple[list[Any], list[Any]]:
+    from services import glossary_service
+
+    _, columns, terms, _ = glossary_service.ingest(
+        GLOSSARY_PATH.read_bytes(), GLOSSARY_PATH.name
+    )
+    return columns, terms
+
+
+@pytest.fixture(scope="session")
+def credit_risk_glossary_columns(credit_risk_glossary) -> list[Any]:
+    return credit_risk_glossary[0]
+
+
+@pytest.fixture(scope="session")
+def credit_risk_pdm() -> Any:
+    from services.ddl_parser import parse_ddl_file
+    from services.pdm_builder import assemble_pdm
+
+    parsed = parse_ddl_file(DDL_PATH)
+    return assemble_pdm(
+        parsed.to_raw_tables(),
+        parsed.to_declared_constraints(),
+        project_id=parsed.project,
+        dataset_id=parsed.dataset,
+    )
+
+
+@pytest.fixture(scope="session")
+def credit_risk_ldm(credit_risk_pdm, credit_risk_glossary) -> Any:
+    from services import model_rules
+
+    columns, terms = credit_risk_glossary
+    return model_rules.build_ldm(credit_risk_pdm, columns, terms)
+
+
+@pytest.fixture(scope="session")
+def credit_risk_cdm(credit_risk_ldm, credit_risk_glossary) -> Any:
+    from services import model_rules
+
+    return model_rules.build_cdm(credit_risk_ldm, credit_risk_glossary[1])
+
+
+# ---------------------------------------------------------------------------
+# API sessions
+# ---------------------------------------------------------------------------
+
+
+@pytest.fixture
+def ddl_session_client(tmp_path: Path):
+    """A TestClient with a DDL session that already has all three models."""
+    from fastapi.testclient import TestClient
+
+    from main import app
+
+    client = TestClient(app)
+    response = client.post(
+        "/api/connect/ddl",
+        files={"file": ("credit_risk.sql", DDL_PATH.read_bytes(), "application/sql")},
+    )
+    assert response.status_code == 200, response.text
+    headers = {"X-Session-Id": response.json()["session_id"]}
+
+    client.post(
+        "/api/glossary/upload",
+        headers=headers,
+        files={"file": ("glossary.csv", GLOSSARY_PATH.read_bytes(), "text/csv")},
+    )
+    client.post(
+        "/api/pdm/generate",
+        headers=headers,
+        json={
+            "project_id": "automated-data-modeling",
+            "dataset_id": "reverse_data_modelling_poc",
+        },
+    )
+    client.post("/api/ldm/generate", headers=headers)
+    client.post("/api/cdm/generate", headers=headers)
+    return client, headers
+
+
+@pytest.fixture
+def ddl_session_empty():
+    """A DDL session with nothing generated yet."""
+    from fastapi.testclient import TestClient
+
+    from main import app
+
+    client = TestClient(app)
+    response = client.post(
+        "/api/connect/ddl",
+        files={"file": ("credit_risk.sql", DDL_PATH.read_bytes(), "application/sql")},
+    )
+    assert response.status_code == 200, response.text
+    return client, {"X-Session-Id": response.json()["session_id"]}

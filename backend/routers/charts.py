@@ -7,7 +7,7 @@ import logging
 from fastapi import APIRouter, HTTPException, Query, Response, status
 
 from dependencies import SessionIdDep
-from models.schemas import CDM, LDM, PDM, GlossaryColumnEntry
+from models.schemas import CDM, LDM, PDM, GlossaryColumnEntry, ProfileReport
 from services import chart_service, render_service
 from services.render_service import RenderUnavailable
 from services.session_store import store
@@ -46,6 +46,11 @@ def _glossary_columns(session_id: str) -> list[GlossaryColumnEntry]:
     return [GlossaryColumnEntry.model_validate(row) for row in payload.get("columns", [])]
 
 
+def _profile(session_id: str) -> ProfileReport | None:
+    payload = store.load_model(session_id, "profile")
+    return ProfileReport.model_validate(payload) if payload else None
+
+
 # Deliberately a sync endpoint. Rasterising drives Playwright's synchronous
 # API, which refuses to run inside a live asyncio loop; declaring the handler
 # `def` lets FastAPI dispatch it to a worker thread where that is legal.
@@ -64,8 +69,13 @@ def get_chart(
         return Response(chart_service.to_mermaid(obj), media_type=_MEDIA_TYPES["mermaid"])
 
     # The glossary carries optionality, which the physical schema does not, so
-    # it has to reach the renderer for cardinality markers to be correct.
-    svg = chart_service.render(obj, glossary_columns=_glossary_columns(session_id))
+    # it has to reach the renderer for cardinality markers to be correct — and
+    # a profile, where one has been run, outranks it.
+    svg = chart_service.render(
+        obj,
+        glossary_columns=_glossary_columns(session_id),
+        profile=_profile(session_id),
+    )
 
     if format == "svg":
         content: bytes | str = svg

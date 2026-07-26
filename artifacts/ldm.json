@@ -1,6 +1,6 @@
 {
   "model_type": "LDM",
-  "generated_at": "2026-07-26T19:02:58.027294Z",
+  "generated_at": "2026-07-26T19:49:16.200089Z",
   "entities": [
     {
       "name": "COLLATERAL",
@@ -108,8 +108,8 @@
           "is_primary_key": false,
           "is_foreign_key": false,
           "references": null,
-          "required": false,
-          "description": "Most recent appraised or marked value before regulatory haircut.",
+          "required": true,
+          "description": "Most recent appraised or marked value before regulatory haircut. Mandatory: collateral with no value cannot reduce exposure at default, so a null here silently overstates capital relief.",
           "source_column": "market_value"
         },
         {

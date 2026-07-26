@@ -1,0 +1,1688 @@
+model_type: LDM
+generated_at: '2026-07-26T19:49:16.200089Z'
+entities:
+- name: COLLATERAL
+  domain: Credit Risk Mitigation
+  definition: An asset pledged as security against credit exposure, reducing loss given default where
+    it meets CRR eligibility conditions.
+  glossary_term: Collateral
+  source_entity: collateral
+  attributes:
+  - name: collateral_id
+    logical_type: Identifier
+    is_primary_key: true
+    is_foreign_key: false
+    references: null
+    required: true
+    description: Unique identifier for a pledged collateral item. Primary key.
+    source_column: collateral_id
+  - name: customer_id
+    logical_type: Identifier
+    is_primary_key: false
+    is_foreign_key: true
+    references:
+      table: CUSTOMER
+      column: customer_id
+    required: true
+    description: Foreign key to the customer that owns this record.
+    source_column: customer_id
+  - name: collateral_reference
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Operational reference for the collateral item, such as a security document number.
+    source_column: collateral_reference
+  - name: collateral_type
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: true
+    description: Nature of the pledged asset (for example Residential Property, Cash Deposit, Financial
+      Instrument, Guarantee).
+    source_column: collateral_type
+  - name: collateral_sub_type
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Finer classification within the collateral type.
+    source_column: collateral_sub_type
+  - name: basel_collateral_class
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Regulatory classification determining whether and how the collateral may reduce risk-weighted
+      exposure under the credit risk mitigation framework.
+    source_column: basel_collateral_class
+  - name: eligibility_flag
+    logical_type: Boolean
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: true
+    description: Indicates the collateral meets the regulatory conditions for recognition as credit risk
+      mitigation. Ineligible collateral has economic but no capital value.
+    source_column: eligibility_flag
+  - name: currency
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: ISO 4217 currency of the monetary amounts on this record. Amounts are not comparable
+      across rows without conversion to the reporting currency.
+    source_column: currency
+  - name: original_value
+    logical_type: Decimal
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Appraised value at the time the collateral was first pledged.
+    source_column: original_value
+  - name: market_value
+    logical_type: Decimal
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: true
+    description: 'Most recent appraised or marked value before regulatory haircut. Mandatory: collateral
+      with no value cannot reduce exposure at default, so a null here silently overstates capital relief.'
+    source_column: market_value
+  - name: valuation_date
+    logical_type: Date
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Date of the most recent valuation. A stale valuation may disqualify the collateral from
+      recognition.
+    source_column: valuation_date
+  - name: valuation_method
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Basis of the valuation (for example Full Appraisal, Desktop, Indexed).
+    source_column: valuation_method
+  - name: next_valuation_date
+    logical_type: Date
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Date the collateral must next be revalued to remain eligible.
+    source_column: next_valuation_date
+  - name: regulatory_haircut_pct
+    logical_type: Decimal
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Supervisory volatility adjustment applied to market value to reflect price and currency
+      risk under the financial collateral comprehensive method.
+    source_column: regulatory_haircut_pct
+  - name: own_estimate_haircut
+    logical_type: Decimal
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Internally estimated haircut, permitted in place of the supervisory value where the bank
+      has approval to use own estimates.
+    source_column: own_estimate_haircut
+  - name: adjusted_value
+    logical_type: Decimal
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Collateral value after applying haircuts. The amount that actually reduces exposure at
+      default in the LGD calculation.
+    source_column: adjusted_value
+  - name: country_location
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Country where the collateral asset is located, governing enforceability and country risk.
+    source_column: country_location
+  - name: legal_charge_type
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Form of security interest held (for example First Charge, Second Charge, Floating Charge).
+      Ranking determines recovery priority.
+    source_column: legal_charge_type
+  - name: registration_number
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Registration reference for the security interest at the relevant registry, evidencing
+      perfection of the charge.
+    source_column: registration_number
+  - name: collateral_status
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: true
+    description: Lifecycle state of the pledge (for example Active, Released, Enforced).
+    source_column: collateral_status
+  - name: pledge_date
+    logical_type: Date
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Date the collateral was formally pledged to the bank.
+    source_column: pledge_date
+  - name: release_date
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Date the security interest was released back to the customer.
+    source_column: release_date
+  - name: source_system
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Identifier of the originating operational system, used for lineage and for resolving
+      conflicts when the same entity arrives from several feeds.
+    source_column: source_system
+  is_junction: false
+  normalization_note: null
+- name: COLLATERAL_ALLOCATION
+  domain: Credit Risk Mitigation
+  definition: The apportionment of a collateral item's value across the exposures it secures, resolving
+    the many-to-many relationship between them.
+  glossary_term: Collateral Allocation
+  source_entity: collateral_allocation
+  attributes:
+  - name: allocation_id
+    logical_type: Identifier
+    is_primary_key: true
+    is_foreign_key: false
+    references: null
+    required: true
+    description: Unique identifier for one collateral-to-exposure allocation. Primary key.
+    source_column: allocation_id
+  - name: collateral_id
+    logical_type: Identifier
+    is_primary_key: false
+    is_foreign_key: true
+    references:
+      table: COLLATERAL
+      column: collateral_id
+    required: true
+    description: Foreign key to the collateral item being allocated.
+    source_column: collateral_id
+  - name: exposure_id
+    logical_type: Identifier
+    is_primary_key: false
+    is_foreign_key: true
+    references:
+      table: CREDIT_EXPOSURE
+      column: exposure_id
+    required: true
+    description: Foreign key to the credit exposure this record relates to.
+    source_column: exposure_id
+  - name: allocated_value
+    logical_type: Decimal
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: true
+    description: Portion of the collateral's adjusted value assigned to this exposure. Allocated values
+      across an item must not exceed its total adjusted value.
+    source_column: allocated_value
+  - name: allocation_pct
+    logical_type: Decimal
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Share of the collateral item apportioned to this exposure, as a percentage.
+    source_column: allocation_pct
+  - name: seniority_rank
+    logical_type: Integer
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Priority of this exposure's claim on the collateral. Rank 1 recovers first in enforcement,
+      which materially changes effective LGD.
+    source_column: seniority_rank
+  - name: allocation_method
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Basis on which the collateral value was apportioned (for example Pro Rata, Seniority,
+      Manual).
+    source_column: allocation_method
+  - name: effective_date
+    logical_type: Date
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Date from which this allocation applies.
+    source_column: effective_date
+  - name: expiry_date
+    logical_type: Date
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Date the allocation ceases to apply.
+    source_column: expiry_date
+  - name: is_active
+    logical_type: Boolean
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: true
+    description: Indicates the allocation is currently in force. Superseded allocations are retained for
+      audit but must be excluded from capital calculations.
+    source_column: is_active
+  - name: source_system
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Identifier of the originating operational system, used for lineage and for resolving
+      conflicts when the same entity arrives from several feeds.
+    source_column: source_system
+  is_junction: false
+  normalization_note: null
+- name: CREDIT_EVENT
+  domain: Credit Events
+  definition: A discrete deterioration or recovery event on a customer or exposure — default, delinquency,
+    restructuring, or watchlist entry.
+  glossary_term: Credit Event
+  source_entity: credit_event
+  attributes:
+  - name: event_id
+    logical_type: Identifier
+    is_primary_key: true
+    is_foreign_key: false
+    references: null
+    required: true
+    description: Unique identifier for a credit event. Primary key.
+    source_column: event_id
+  - name: customer_id
+    logical_type: Identifier
+    is_primary_key: false
+    is_foreign_key: true
+    references:
+      table: CUSTOMER
+      column: customer_id
+    required: true
+    description: Foreign key to the customer that owns this record.
+    source_column: customer_id
+  - name: exposure_id
+    logical_type: Identifier
+    is_primary_key: false
+    is_foreign_key: true
+    references:
+      table: CREDIT_EXPOSURE
+      column: exposure_id
+    required: false
+    description: 'Foreign key to the affected exposure. Optional: customer-level events such as bankruptcy
+      or watchlist entry are not tied to a single exposure.'
+    source_column: exposure_id
+  - name: event_type
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: true
+    description: Nature of the credit event (for example Default, Delinquency, Restructuring, Watchlist
+      Entry, Cure).
+    source_column: event_type
+  - name: restructure_type
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Form of concession granted where the event is a restructuring (for example Payment Holiday,
+      Term Extension, Rate Reduction).
+    source_column: restructure_type
+  - name: default_definition
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Which definition of default triggered the event — days-past-due backstop or unlikeliness
+      to pay. Material for default-rate comparability.
+    source_column: default_definition
+  - name: event_date
+    logical_type: Date
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: true
+    description: Date the credit event occurred.
+    source_column: event_date
+  - name: identification_date
+    logical_type: Date
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Date the bank identified the event, which may lag the event date. The gap is a credit-monitoring
+      effectiveness measure.
+    source_column: identification_date
+  - name: resolution_date
+    logical_type: Date
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Date the event was resolved, whether by cure, write-off, or closure. Open events have
+      no resolution date.
+    source_column: resolution_date
+  - name: days_past_due
+    logical_type: Integer
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Count of consecutive days a contractual payment has been overdue. The 30-day threshold
+      is a rebuttable SICR trigger; 90 days is the Basel default backstop.
+    source_column: days_past_due
+  - name: past_due_amount
+    logical_type: Decimal
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Contractual amount overdue at the time of the event. Assessed against the materiality
+      threshold before default is triggered.
+    source_column: past_due_amount
+  - name: exposure_at_event
+    logical_type: Decimal
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Outstanding exposure captured at the moment of the event, preserving the balance at default
+      for loss-rate calibration.
+    source_column: exposure_at_event
+  - name: concession_flag
+    logical_type: Boolean
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Indicates a concession was granted that the bank would not otherwise have considered.
+      Combined with financial difficulty, this defines forbearance.
+    source_column: concession_flag
+  - name: recovery_amount
+    logical_type: Decimal
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Amounts recovered following the event, including collateral realisation. Feeds LGD calibration.
+    source_column: recovery_amount
+  - name: loss_amount
+    logical_type: Decimal
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Economic loss realised after recoveries and workout costs. The observed outcome LGD models
+      are validated against.
+    source_column: loss_amount
+  - name: event_status
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: true
+    description: Lifecycle state of the event (for example Open, Resolved, Cured).
+    source_column: event_status
+  - name: source_system
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Identifier of the originating operational system, used for lineage and for resolving
+      conflicts when the same entity arrives from several feeds.
+    source_column: source_system
+  is_junction: false
+  normalization_note: null
+- name: CREDIT_EXPOSURE
+  domain: Exposure & Balances
+  definition: An outstanding credit obligation carrying default risk, tracked at account level with its
+    IFRS 9 stage and expected credit loss.
+  glossary_term: Credit Exposure
+  source_entity: credit_exposure
+  attributes:
+  - name: exposure_id
+    logical_type: Identifier
+    is_primary_key: true
+    is_foreign_key: false
+    references: null
+    required: true
+    description: Unique identifier for a credit exposure. Primary key.
+    source_column: exposure_id
+  - name: customer_id
+    logical_type: Identifier
+    is_primary_key: false
+    is_foreign_key: true
+    references:
+      table: CUSTOMER
+      column: customer_id
+    required: true
+    description: Foreign key to the customer that owns this record.
+    source_column: customer_id
+  - name: facility_id
+    logical_type: Identifier
+    is_primary_key: false
+    is_foreign_key: true
+    references:
+      table: CREDIT_FACILITY
+      column: facility_id
+    required: false
+    description: 'Foreign key to the approved facility this exposure was drawn under. Optional: exposures
+      acquired through portfolio purchase or migration may have no originating facility.'
+    source_column: facility_id
+  - name: exposure_reference
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Operational account or contract reference for the exposure.
+    source_column: exposure_reference
+  - name: product_type
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: true
+    description: Credit product the exposure represents (for example Mortgage, Personal Loan, Credit Card,
+      Overdraft). Determines the applicable exposure class.
+    source_column: product_type
+  - name: product_sub_type
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Finer product classification, such as fixed versus variable rate mortgage.
+    source_column: product_sub_type
+  - name: asset_class
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Regulatory exposure class (for example Retail Residential Mortgage, Qualifying Revolving
+      Retail, Corporate) determining the applicable risk-weight function.
+    source_column: asset_class
+  - name: collateral_type
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Denormalised summary of the principal collateral type securing the exposure.
+    source_column: collateral_type
+  - name: currency
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: ISO 4217 currency of the monetary amounts on this record. Amounts are not comparable
+      across rows without conversion to the reporting currency.
+    source_column: currency
+  - name: original_amount
+    logical_type: Decimal
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Principal advanced at origination, the basis for amortisation and vintage analysis.
+    source_column: original_amount
+  - name: outstanding_balance
+    logical_type: Decimal
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: true
+    description: Principal currently owed, excluding accrued interest. The gross carrying amount before
+      impairment allowance.
+    source_column: outstanding_balance
+  - name: accrued_interest
+    logical_type: Decimal
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Interest earned but not yet received, forming part of the gross carrying amount.
+    source_column: accrued_interest
+  - name: undrawn_balance
+    logical_type: Decimal
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Remaining undrawn amount available on a revolving exposure.
+    source_column: undrawn_balance
+  - name: interest_rate
+    logical_type: Decimal
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Nominal rate currently charged on the exposure.
+    source_column: interest_rate
+  - name: effective_interest_rate
+    logical_type: Decimal
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Rate that discounts estimated future cash flows to the gross carrying amount. The IFRS
+      9 discount rate for ECL measurement.
+    source_column: effective_interest_rate
+  - name: origination_date
+    logical_type: Date
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Date the exposure was first recognised. The reference point for assessing significant
+      increase in credit risk.
+    source_column: origination_date
+  - name: maturity_date
+    logical_type: Date
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Date the final contractual payment falls due. Bounds the lifetime ECL horizon.
+    source_column: maturity_date
+  - name: first_payment_date
+    logical_type: Date
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Date the first contractual instalment fell due.
+    source_column: first_payment_date
+  - name: last_payment_date
+    logical_type: Date
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Date of the most recent payment received, used to corroborate arrears status.
+    source_column: last_payment_date
+  - name: ifrs9_stage
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: true
+    description: 'IFRS 9 ECL stage: 1 = performing (12-month ECL), 2 = significant increase in credit
+      risk (lifetime ECL, not credit-impaired), 3 = credit-impaired (lifetime ECL). Drives which loss
+      allowance is recognised.'
+    source_column: ifrs9_stage
+  - name: stage_change_date
+    logical_type: Date
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Date the exposure last moved between IFRS 9 stages, supporting stage-migration disclosure.
+    source_column: stage_change_date
+  - name: sicr_flag
+    logical_type: Boolean
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Indicates credit risk has increased significantly since initial recognition, moving the
+      exposure to Stage 2 and lifetime ECL measurement.
+    source_column: sicr_flag
+  - name: forbearance_flag
+    logical_type: Boolean
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Indicates a concession has been granted because of financial difficulty. A qualitative
+      SICR trigger and a supervisory reporting category in its own right.
+    source_column: forbearance_flag
+  - name: days_past_due
+    logical_type: Integer
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Count of consecutive days a contractual payment has been overdue. The 30-day threshold
+      is a rebuttable SICR trigger; 90 days is the Basel default backstop.
+    source_column: days_past_due
+  - name: ecl_12m
+    logical_type: Decimal
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Expected credit loss from default events possible within 12 months of the reporting date.
+      The recognised allowance for Stage 1 exposures.
+    source_column: ecl_12m
+  - name: ecl_lifetime
+    logical_type: Decimal
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Expected credit loss from all possible default events over the remaining life of the
+      exposure. The recognised allowance for Stage 2 and Stage 3.
+    source_column: ecl_lifetime
+  - name: exposure_status
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: true
+    description: Lifecycle state of the exposure (for example Performing, Non-Performing, Written Off,
+      Closed).
+    source_column: exposure_status
+  - name: write_off_date
+    logical_type: Date
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Date the gross carrying amount was derecognised because there is no reasonable expectation
+      of recovery.
+    source_column: write_off_date
+  - name: write_off_amount
+    logical_type: Decimal
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Gross carrying amount derecognised on write-off.
+    source_column: write_off_amount
+  - name: reporting_date
+    logical_type: Date
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: true
+    description: The as-of date the record represents for regulatory and accounting reporting. Defines
+      the reporting period the row belongs to.
+    source_column: reporting_date
+  - name: source_system
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Identifier of the originating operational system, used for lineage and for resolving
+      conflicts when the same entity arrives from several feeds.
+    source_column: source_system
+  is_junction: false
+  normalization_note: null
+- name: CREDIT_FACILITY
+  domain: Credit Origination
+  definition: An approved lending limit granted to a customer. The facility is the contractual envelope;
+    drawings against it become exposures.
+  glossary_term: Credit Facility
+  source_entity: credit_facility
+  attributes:
+  - name: facility_id
+    logical_type: Identifier
+    is_primary_key: true
+    is_foreign_key: false
+    references: null
+    required: true
+    description: Unique identifier for an approved credit facility. Primary key.
+    source_column: facility_id
+  - name: customer_id
+    logical_type: Identifier
+    is_primary_key: false
+    is_foreign_key: true
+    references:
+      table: CUSTOMER
+      column: customer_id
+    required: true
+    description: Foreign key to the customer that owns this record.
+    source_column: customer_id
+  - name: facility_reference
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Human-readable reference used on documentation and in operational systems.
+    source_column: facility_reference
+  - name: facility_type
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: true
+    description: Product form of the facility (for example Term Loan, Overdraft, Revolving Credit, Guarantee).
+      Drives credit conversion factor treatment.
+    source_column: facility_type
+  - name: sub_product
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Finer product classification within the facility type, used for pricing and product-level
+      reporting.
+    source_column: sub_product
+  - name: currency
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: ISO 4217 currency of the monetary amounts on this record. Amounts are not comparable
+      across rows without conversion to the reporting currency.
+    source_column: currency
+  - name: reporting_currency
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Currency the facility's amounts are translated into for group reporting.
+    source_column: reporting_currency
+  - name: approved_limit
+    logical_type: Decimal
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: true
+    description: Maximum principal the customer is contractually entitled to draw under the facility.
+      The denominator for limit utilisation.
+    source_column: approved_limit
+  - name: drawn_amount
+    logical_type: Decimal
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Principal currently drawn under the facility. Reconciles to the sum of related exposure
+      balances.
+    source_column: drawn_amount
+  - name: undrawn_amount
+    logical_type: Decimal
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Approved but undrawn portion. Attracts a credit conversion factor to produce off-balance-sheet
+      exposure at default.
+    source_column: undrawn_amount
+  - name: credit_conversion_factor
+    logical_type: Decimal
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Proportion of the undrawn commitment assumed to be drawn by the time of default, converting
+      an off-balance-sheet amount into EAD.
+    source_column: credit_conversion_factor
+  - name: contingent_liability_amt
+    logical_type: Decimal
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Value of contingent obligations such as guarantees and standby letters of credit under
+      the facility.
+    source_column: contingent_liability_amt
+  - name: base_rate_type
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Reference rate the facility prices off (for example SONIA, EURIBOR, Base Rate).
+    source_column: base_rate_type
+  - name: margin_rate
+    logical_type: Decimal
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Contractual spread added to the base rate, expressed as a percentage.
+    source_column: margin_rate
+  - name: effective_rate
+    logical_type: Decimal
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: All-in rate currently applying to the facility, being base rate plus margin.
+    source_column: effective_rate
+  - name: approval_date
+    logical_type: Date
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Date the credit committee or delegated authority approved the facility.
+    source_column: approval_date
+  - name: start_date
+    logical_type: Date
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Date the facility became available for drawing.
+    source_column: start_date
+  - name: expiry_date
+    logical_type: Date
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Date the facility ceases to be available and any undrawn commitment lapses.
+    source_column: expiry_date
+  - name: review_date
+    logical_type: Date
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Date the facility is next scheduled for credit review.
+    source_column: review_date
+  - name: facility_status
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: true
+    description: Lifecycle state of the facility (for example Active, Expired, Cancelled).
+    source_column: facility_status
+  - name: is_committed
+    logical_type: Boolean
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Indicates the bank is contractually obliged to lend up to the limit. Uncommitted facilities
+      attract a lower credit conversion factor.
+    source_column: is_committed
+  - name: is_syndicated
+    logical_type: Boolean
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Indicates the facility is shared across a lending syndicate, so the bank bears only its
+      participation share.
+    source_column: is_syndicated
+  - name: syndicate_share_pct
+    logical_type: Decimal
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: The bank's percentage participation in a syndicated facility, applied to gross amounts
+      to derive the bank's own exposure.
+    source_column: syndicate_share_pct
+  - name: source_system
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Identifier of the originating operational system, used for lineage and for resolving
+      conflicts when the same entity arrives from several feeds.
+    source_column: source_system
+  is_junction: false
+  normalization_note: null
+- name: CUSTOMER
+  domain: Party
+  definition: A borrowing party — retail individual or corporate legal entity — that the bank has onboarded
+    and against which credit exposure may be held.
+  glossary_term: Customer
+  source_entity: customer
+  attributes:
+  - name: customer_id
+    logical_type: Identifier
+    is_primary_key: true
+    is_foreign_key: false
+    references: null
+    required: true
+    description: Unique, non-reusable identifier for a customer or counterparty across the credit-risk
+      domain. Primary key.
+    source_column: customer_id
+  - name: customer_type
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: true
+    description: Classification of the counterparty as retail individual, sole trader, SME, or corporate.
+      Determines which Basel exposure class and rating model apply.
+    source_column: customer_type
+  - name: customer_name
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: true
+    description: Registered legal name of the counterparty.
+    source_column: customer_name
+  - name: short_name
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Abbreviated trading or display name used in operational screens and reports.
+    source_column: short_name
+  - name: industry_code
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Standard industry classification of the counterparty, used for sector concentration limits
+      and risk-weight assignment.
+    source_column: industry_code
+  - name: industry_desc
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Human-readable description corresponding to the industry classification code.
+    source_column: industry_desc
+  - name: customer_segment
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Internal commercial segmentation (for example Mass Retail, Affluent, Business Banking)
+      used for portfolio slicing and pricing.
+    source_column: customer_segment
+  - name: country_code
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: ISO 3166 country of the counterparty, used for country-risk concentration.
+    source_column: country_code
+  - name: domicile_country
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Country of legal domicile, which may differ from the operating country and governs the
+      applicable legal and insolvency regime.
+    source_column: domicile_country
+  - name: legal_entity_id
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: External legal entity identifier (LEI) for the counterparty, where one exists.
+    source_column: legal_entity_id
+  - name: internal_rating
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: true
+    description: The bank's own credit rating grade for the customer on its internal masterscale, produced
+      by the IRB rating model.
+    source_column: internal_rating
+  - name: external_rating
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Rating assigned by an external credit assessment institution, used under the standardised
+      approach and for benchmarking internal grades.
+    source_column: external_rating
+  - name: rating_agency
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: The external credit assessment institution that issued the external rating.
+    source_column: rating_agency
+  - name: pd_band
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Banded grouping of the customer's PD, used for reporting where the continuous estimate
+      is too granular.
+    source_column: pd_band
+  - name: is_defaulted
+    logical_type: Boolean
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: true
+    description: 'Indicates the customer currently meets the regulatory definition of default: unlikeliness
+      to pay, or more than 90 days past due on a material obligation.'
+    source_column: is_defaulted
+  - name: default_date
+    logical_type: Date
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Date the customer was first classified as in default under CRR Art. 178.
+    source_column: default_date
+  - name: watchlist_flag
+    logical_type: Boolean
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Indicates the customer is under heightened credit monitoring but has not defaulted. Commonly
+      a qualitative SICR input.
+    source_column: watchlist_flag
+  - name: relationship_manager
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Bank staff member accountable for the customer relationship.
+    source_column: relationship_manager
+  - name: business_unit
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Internal organisational unit that owns the relationship, used for management reporting
+      and limit allocation.
+    source_column: business_unit
+  - name: group_parent_id
+    logical_type: Identifier
+    is_primary_key: false
+    is_foreign_key: true
+    references:
+      table: CUSTOMER
+      column: customer_id
+    required: false
+    description: Self-referencing link to the ultimate parent customer, forming the connected-client group
+      used for large-exposure aggregation.
+    source_column: group_parent_id
+  - name: onboarding_date
+    logical_type: Date
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Date the customer relationship was established, used for vintage analysis.
+    source_column: onboarding_date
+  - name: last_review_date
+    logical_type: Date
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Date of the most recent periodic credit review. A stale date is itself a monitoring exception.
+    source_column: last_review_date
+  - name: customer_status
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: true
+    description: Lifecycle state of the relationship (for example Active, Dormant, Closed).
+    source_column: customer_status
+  - name: source_system
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Identifier of the originating operational system, used for lineage and for resolving
+      conflicts when the same entity arrives from several feeds.
+    source_column: source_system
+  is_junction: false
+  normalization_note: null
+- name: RISK_ASSESSMENT
+  domain: Risk Measurement
+  definition: The outcome of a rating model or scorecard run — the probability of default and rating grade
+    assigned to a customer or exposure, with its validity window.
+  glossary_term: Risk Assessment
+  source_entity: risk_assessment
+  attributes:
+  - name: assessment_id
+    logical_type: Identifier
+    is_primary_key: true
+    is_foreign_key: false
+    references: null
+    required: true
+    description: Unique identifier for one risk assessment run. Primary key.
+    source_column: assessment_id
+  - name: customer_id
+    logical_type: Identifier
+    is_primary_key: false
+    is_foreign_key: true
+    references:
+      table: CUSTOMER
+      column: customer_id
+    required: true
+    description: Foreign key to the customer that owns this record.
+    source_column: customer_id
+  - name: exposure_id
+    logical_type: Identifier
+    is_primary_key: false
+    is_foreign_key: true
+    references:
+      table: CREDIT_EXPOSURE
+      column: exposure_id
+    required: false
+    description: 'Foreign key to the assessed exposure. Optional: customer-level rating assessments apply
+      to the obligor rather than to any single exposure.'
+    source_column: exposure_id
+  - name: model_id
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Identifier of the rating model or scorecard in the model inventory.
+    source_column: model_id
+  - name: model_name
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: true
+    description: Name of the rating model or scorecard that produced the assessment.
+    source_column: model_name
+  - name: model_version
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Version of the model used, required to reproduce a historical assessment and for model-risk
+      governance.
+    source_column: model_version
+  - name: model_type
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Category of model applied (for example Application Scorecard, Behavioural, Expert Judgement,
+      Slotting).
+    source_column: model_type
+  - name: assessment_type
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Trigger for the assessment (for example Origination, Annual Review, Ad Hoc, Watchlist).
+    source_column: assessment_type
+  - name: rating_grade
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: true
+    description: Grade assigned on the bank's internal masterscale as a result of this assessment.
+    source_column: rating_grade
+  - name: rating_score
+    logical_type: Decimal
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Raw numeric model output before mapping to a rating grade.
+    source_column: rating_score
+  - name: pd_point_estimate
+    logical_type: Decimal
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: true
+    description: Modelled probability that the obligor defaults within one year. The central IRB risk
+      parameter.
+    source_column: pd_point_estimate
+  - name: pd_lower_bound
+    logical_type: Decimal
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Lower bound of the confidence interval around the PD estimate, evidencing estimation
+      uncertainty.
+    source_column: pd_lower_bound
+  - name: pd_upper_bound
+    logical_type: Decimal
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Upper bound of the confidence interval around the PD estimate.
+    source_column: pd_upper_bound
+  - name: pd_through_the_cycle
+    logical_type: Decimal
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: PD averaged across an economic cycle, removing cyclical variation. Used for regulatory
+      capital so requirements do not swing with the cycle.
+    source_column: pd_through_the_cycle
+  - name: pd_point_in_time
+    logical_type: Decimal
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: PD reflecting current economic conditions. The IFRS 9 basis, in contrast to the through-the-cycle
+      estimate used for capital.
+    source_column: pd_point_in_time
+  - name: assessed_by
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Analyst or automated process that performed the assessment.
+    source_column: assessed_by
+  - name: approved_by
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Approver of the assessment, evidencing four-eyes control over rating decisions.
+    source_column: approved_by
+  - name: assessment_date
+    logical_type: Date
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: true
+    description: Date the assessment was performed.
+    source_column: assessment_date
+  - name: valid_from
+    logical_type: Date
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: true
+    description: Start of the period this assessment is effective. With valid_to, forms the bi-temporal
+      window for point-in-time rating reconstruction.
+    source_column: valid_from
+  - name: valid_to
+    logical_type: Date
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: End of the period this assessment is effective. An open end date marks the currently
+      effective assessment.
+    source_column: valid_to
+  - name: override_flag
+    logical_type: Boolean
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Indicates the model output was overridden by human judgement. Override rates are a supervised
+      model-performance metric.
+    source_column: override_flag
+  - name: override_reason
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Documented justification for overriding the model output.
+    source_column: override_reason
+  - name: source_system
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Identifier of the originating operational system, used for lineage and for resolving
+      conflicts when the same entity arrives from several feeds.
+    source_column: source_system
+  is_junction: false
+  normalization_note: null
+- name: RISK_METRIC_SNAPSHOT
+  domain: Risk Measurement
+  definition: Point-in-time regulatory and accounting risk measures (PD, LGD, EAD, ECL, RWA) for one exposure
+    at one reporting date.
+  glossary_term: Risk Metric Snapshot
+  source_entity: risk_metric_snapshot
+  attributes:
+  - name: metric_id
+    logical_type: Identifier
+    is_primary_key: true
+    is_foreign_key: false
+    references: null
+    required: true
+    description: Unique identifier for one exposure's risk metrics at one reporting date. Primary key.
+    source_column: metric_id
+  - name: exposure_id
+    logical_type: Identifier
+    is_primary_key: false
+    is_foreign_key: true
+    references:
+      table: CREDIT_EXPOSURE
+      column: exposure_id
+    required: true
+    description: Foreign key to the credit exposure this record relates to.
+    source_column: exposure_id
+  - name: customer_id
+    logical_type: Identifier
+    is_primary_key: false
+    is_foreign_key: true
+    references:
+      table: CUSTOMER
+      column: customer_id
+    required: true
+    description: Foreign key to the customer that owns this record.
+    source_column: customer_id
+  - name: reporting_date
+    logical_type: Date
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: true
+    description: The as-of date the record represents for regulatory and accounting reporting. Defines
+      the reporting period the row belongs to.
+    source_column: reporting_date
+  - name: pd_value
+    logical_type: Decimal
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: true
+    description: PD applied in this calculation run, expressed as a decimal probability.
+    source_column: pd_value
+  - name: pd_type
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Whether the PD applied is through-the-cycle (capital) or point-in-time (IFRS 9). Determines
+      which framework the row supports.
+    source_column: pd_type
+  - name: lgd_value
+    logical_type: Decimal
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: true
+    description: Proportion of exposure expected to be lost if default occurs, after recoveries and collateral
+      realisation.
+    source_column: lgd_value
+  - name: lgd_type
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Basis of the LGD estimate (for example Downturn, Best Estimate). Downturn LGD is required
+      for regulatory capital.
+    source_column: lgd_type
+  - name: ead_value
+    logical_type: Decimal
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: true
+    description: Expected gross exposure at the moment of default, including undrawn amounts converted
+      at the credit conversion factor.
+    source_column: ead_value
+  - name: maturity_years
+    logical_type: Decimal
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Effective maturity in years used in the IRB risk-weight function. Longer maturity increases
+      the capital requirement.
+    source_column: maturity_years
+  - name: ecl_12m
+    logical_type: Decimal
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Expected credit loss from default events possible within 12 months of the reporting date.
+      The recognised allowance for Stage 1 exposures.
+    source_column: ecl_12m
+  - name: ecl_lifetime
+    logical_type: Decimal
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Expected credit loss from all possible default events over the remaining life of the
+      exposure. The recognised allowance for Stage 2 and Stage 3.
+    source_column: ecl_lifetime
+  - name: ecl_applied
+    logical_type: Decimal
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: true
+    description: The ECL actually recognised for this exposure at this reporting date — the 12-month or
+      lifetime figure, selected by IFRS 9 stage.
+    source_column: ecl_applied
+  - name: discount_rate
+    logical_type: Decimal
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Rate used to discount expected cash shortfalls to present value in the ECL calculation,
+      normally the effective interest rate.
+    source_column: discount_rate
+  - name: ifrs9_stage
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: true
+    description: 'IFRS 9 ECL stage: 1 = performing (12-month ECL), 2 = significant increase in credit
+      risk (lifetime ECL, not credit-impaired), 3 = credit-impaired (lifetime ECL). Drives which loss
+      allowance is recognised.'
+    source_column: ifrs9_stage
+  - name: rwa_amount
+    logical_type: Decimal
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: true
+    description: Exposure multiplied by its risk weight. The denominator of the regulatory capital ratios.
+    source_column: rwa_amount
+  - name: capital_requirement
+    logical_type: Decimal
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Regulatory capital that must be held against this exposure, being 8% of the risk-weighted
+      amount before buffers.
+    source_column: capital_requirement
+  - name: risk_weight_pct
+    logical_type: Decimal
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Risk weight applied to the exposure, derived from the IRB formula or the standardised
+      table.
+    source_column: risk_weight_pct
+  - name: approach
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: true
+    description: Regulatory approach used (Standardised, Foundation IRB, or Advanced IRB). Determines
+      which parameters the bank estimates itself.
+    source_column: approach
+  - name: pd_model_version
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Version of the PD model used in this run, for reproducibility and model-risk governance.
+    source_column: pd_model_version
+  - name: lgd_model_version
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Version of the LGD model used in this run.
+    source_column: lgd_model_version
+  - name: calculation_run_id
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Identifier of the batch that produced this snapshot, allowing a full reporting run to
+      be reproduced or backed out.
+    source_column: calculation_run_id
+  - name: source_system
+    logical_type: Text
+    is_primary_key: false
+    is_foreign_key: false
+    references: null
+    required: false
+    description: Identifier of the originating operational system, used for lineage and for resolving
+      conflicts when the same entity arrives from several feeds.
+    source_column: source_system
+  is_junction: false
+  normalization_note: null
+relationships:
+- from_entity: COLLATERAL
+  from_attribute: customer_id
+  to_entity: CUSTOMER
+  to_attribute: customer_id
+  type: one-to-many
+  label: Collateral is pledged by Customer
+- from_entity: COLLATERAL_ALLOCATION
+  from_attribute: collateral_id
+  to_entity: COLLATERAL
+  to_attribute: collateral_id
+  type: one-to-many
+  label: Collateral Allocation apportions Collateral
+- from_entity: COLLATERAL_ALLOCATION
+  from_attribute: exposure_id
+  to_entity: CREDIT_EXPOSURE
+  to_attribute: exposure_id
+  type: one-to-many
+  label: Collateral Allocation secures Credit Exposure
+- from_entity: CREDIT_EVENT
+  from_attribute: customer_id
+  to_entity: CUSTOMER
+  to_attribute: customer_id
+  type: one-to-many
+  label: Credit Event is recorded against Customer
+- from_entity: CREDIT_EVENT
+  from_attribute: exposure_id
+  to_entity: CREDIT_EXPOSURE
+  to_attribute: exposure_id
+  type: one-to-many
+  label: Credit Event affects Credit Exposure
+- from_entity: CREDIT_EXPOSURE
+  from_attribute: customer_id
+  to_entity: CUSTOMER
+  to_attribute: customer_id
+  type: one-to-many
+  label: Credit Exposure is owed by Customer
+- from_entity: CREDIT_EXPOSURE
+  from_attribute: facility_id
+  to_entity: CREDIT_FACILITY
+  to_attribute: facility_id
+  type: one-to-many
+  label: Credit Exposure is drawn under Credit Facility
+- from_entity: CREDIT_FACILITY
+  from_attribute: customer_id
+  to_entity: CUSTOMER
+  to_attribute: customer_id
+  type: one-to-many
+  label: Credit Facility is granted to Customer
+- from_entity: RISK_ASSESSMENT
+  from_attribute: customer_id
+  to_entity: CUSTOMER
+  to_attribute: customer_id
+  type: one-to-many
+  label: Risk Assessment rates Customer
+- from_entity: RISK_ASSESSMENT
+  from_attribute: exposure_id
+  to_entity: CREDIT_EXPOSURE
+  to_attribute: exposure_id
+  type: one-to-many
+  label: Risk Assessment assesses Credit Exposure
+- from_entity: RISK_METRIC_SNAPSHOT
+  from_attribute: customer_id
+  to_entity: CUSTOMER
+  to_attribute: customer_id
+  type: one-to-many
+  label: Risk Metric Snapshot aggregates to Customer
+- from_entity: RISK_METRIC_SNAPSHOT
+  from_attribute: exposure_id
+  to_entity: CREDIT_EXPOSURE
+  to_attribute: exposure_id
+  type: one-to-many
+  label: Risk Metric Snapshot measures Credit Exposure
+- from_entity: CUSTOMER
+  from_attribute: group_parent_id
+  to_entity: CUSTOMER
+  to_attribute: customer_id
+  type: one-to-many
+  label: Customer is a subsidiary of Customer

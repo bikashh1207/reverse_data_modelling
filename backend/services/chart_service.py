@@ -153,6 +153,7 @@ def pdm_diagram(
     pdm: PDM,
     views: dict[str, Any] | None = None,
     glossary_columns: Sequence[Any] = (),
+    profile: Any = None,
 ) -> Diagram:
     """Draw the physical model.
 
@@ -161,11 +162,15 @@ def pdm_diagram(
     relationship as "0 to many" — which is not merely imprecise, it is wrong
     for the mandatory ones. The glossary's ``is_nullable`` is the only place
     that information exists, so it is read from there when available.
+
+    ``profile`` outranks the glossary, in one direction only: nulls actually
+    observed in the data make a column optional whatever the glossary claims,
+    while a column with no observed nulls is left as documented.
     """
     views = views if views is not None else load_views()
     spec = (views.get("models") or {}).get("pdm") or {}
     entity_spec = spec.get("entities") or {}
-    optionality = _optionality_index(glossary_columns)
+    optionality = _optionality_index(glossary_columns, profile)
 
     cards: list[Card] = []
     for index, entity in enumerate(pdm.entities):
@@ -211,8 +216,16 @@ def pdm_diagram(
     return _laid_out(Diagram(title=spec.get("title", "Physical Data Model"), cards=cards, edges=edges))
 
 
-def _optionality_index(glossary_columns: Sequence[Any]) -> dict[tuple[str, str], bool]:
-    """Map (table, column) -> nullable, from the column-level glossary."""
+def _optionality_index(
+    glossary_columns: Sequence[Any], profile: Any = None
+) -> dict[tuple[str, str], bool]:
+    """Map (table, column) -> nullable, from the glossary and then the data.
+
+    The profile only ever writes ``True`` into this index. Observing nulls
+    settles that a column is optional; observing none says only that this
+    snapshot had none, so it must not overwrite a documented mandatory column
+    with a claim the data cannot support.
+    """
     index: dict[tuple[str, str], bool] = {}
     for entry in glossary_columns:
         column = getattr(entry, "physical_column", "")
@@ -220,6 +233,10 @@ def _optionality_index(glossary_columns: Sequence[Any]) -> dict[tuple[str, str],
         if not column or not table:
             continue
         index[(table.casefold(), column.casefold())] = bool(getattr(entry, "nullable", True))
+
+    for observed in getattr(profile, "columns", ()) or ():
+        if getattr(observed, "observed_nullable", False):
+            index[(observed.table.casefold(), observed.column.casefold())] = True
     return index
 
 
@@ -794,9 +811,10 @@ def build_diagram(
     model: PDM | LDM | CDM,
     views: dict[str, Any] | None = None,
     glossary_columns: Sequence[Any] = (),
+    profile: Any = None,
 ) -> Diagram:
     if isinstance(model, PDM):
-        return pdm_diagram(model, views, glossary_columns)
+        return pdm_diagram(model, views, glossary_columns, profile)
     if isinstance(model, LDM):
         return ldm_diagram(model, views)
     return cdm_diagram(model, views)
@@ -806,5 +824,6 @@ def render(
     model: PDM | LDM | CDM,
     views: dict[str, Any] | None = None,
     glossary_columns: Sequence[Any] = (),
+    profile: Any = None,
 ) -> str:
-    return render_svg(build_diagram(model, views, glossary_columns))
+    return render_svg(build_diagram(model, views, glossary_columns, profile))

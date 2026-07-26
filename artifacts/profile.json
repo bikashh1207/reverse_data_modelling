@@ -1,0 +1,1615 @@
+{
+  "model_type": "PROFILE",
+  "generated_at": "2026-07-26T19:49:16.041826Z",
+  "source": "csv:/home/user/reverse_data_modelling/backend/data/demo",
+  "row_counts": {
+    "collateral": 375,
+    "collateral_allocation": 415,
+    "credit_event": 118,
+    "credit_exposure": 935,
+    "credit_facility": 721,
+    "customer": 503,
+    "risk_assessment": 765,
+    "risk_metric_snapshot": 2805
+  },
+  "columns": [
+    {
+      "table": "collateral",
+      "column": "collateral_id",
+      "row_count": 375,
+      "null_count": 0,
+      "distinct_count": 375
+    },
+    {
+      "table": "collateral",
+      "column": "customer_id",
+      "row_count": 375,
+      "null_count": 0,
+      "distinct_count": 375
+    },
+    {
+      "table": "collateral",
+      "column": "collateral_reference",
+      "row_count": 375,
+      "null_count": 0,
+      "distinct_count": 375
+    },
+    {
+      "table": "collateral",
+      "column": "collateral_type",
+      "row_count": 375,
+      "null_count": 0,
+      "distinct_count": 6
+    },
+    {
+      "table": "collateral",
+      "column": "collateral_sub_type",
+      "row_count": 375,
+      "null_count": 0,
+      "distinct_count": 7
+    },
+    {
+      "table": "collateral",
+      "column": "basel_collateral_class",
+      "row_count": 375,
+      "null_count": 0,
+      "distinct_count": 4
+    },
+    {
+      "table": "collateral",
+      "column": "eligibility_flag",
+      "row_count": 375,
+      "null_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "table": "collateral",
+      "column": "currency",
+      "row_count": 375,
+      "null_count": 0,
+      "distinct_count": 1
+    },
+    {
+      "table": "collateral",
+      "column": "original_value",
+      "row_count": 375,
+      "null_count": 0,
+      "distinct_count": 375
+    },
+    {
+      "table": "collateral",
+      "column": "market_value",
+      "row_count": 375,
+      "null_count": 17,
+      "distinct_count": 358
+    },
+    {
+      "table": "collateral",
+      "column": "valuation_date",
+      "row_count": 375,
+      "null_count": 0,
+      "distinct_count": 314
+    },
+    {
+      "table": "collateral",
+      "column": "valuation_method",
+      "row_count": 375,
+      "null_count": 0,
+      "distinct_count": 4
+    },
+    {
+      "table": "collateral",
+      "column": "next_valuation_date",
+      "row_count": 375,
+      "null_count": 0,
+      "distinct_count": 314
+    },
+    {
+      "table": "collateral",
+      "column": "regulatory_haircut_pct",
+      "row_count": 375,
+      "null_count": 0,
+      "distinct_count": 4
+    },
+    {
+      "table": "collateral",
+      "column": "own_estimate_haircut",
+      "row_count": 375,
+      "null_count": 0,
+      "distinct_count": 343
+    },
+    {
+      "table": "collateral",
+      "column": "adjusted_value",
+      "row_count": 375,
+      "null_count": 0,
+      "distinct_count": 375
+    },
+    {
+      "table": "collateral",
+      "column": "country_location",
+      "row_count": 375,
+      "null_count": 0,
+      "distinct_count": 6
+    },
+    {
+      "table": "collateral",
+      "column": "legal_charge_type",
+      "row_count": 375,
+      "null_count": 0,
+      "distinct_count": 3
+    },
+    {
+      "table": "collateral",
+      "column": "registration_number",
+      "row_count": 375,
+      "null_count": 0,
+      "distinct_count": 375
+    },
+    {
+      "table": "collateral",
+      "column": "collateral_status",
+      "row_count": 375,
+      "null_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "table": "collateral",
+      "column": "pledge_date",
+      "row_count": 375,
+      "null_count": 0,
+      "distinct_count": 338
+    },
+    {
+      "table": "collateral",
+      "column": "release_date",
+      "row_count": 375,
+      "null_count": 344,
+      "distinct_count": 31
+    },
+    {
+      "table": "collateral",
+      "column": "created_at",
+      "row_count": 375,
+      "null_count": 0,
+      "distinct_count": 375
+    },
+    {
+      "table": "collateral",
+      "column": "updated_at",
+      "row_count": 375,
+      "null_count": 0,
+      "distinct_count": 330
+    },
+    {
+      "table": "collateral",
+      "column": "source_system",
+      "row_count": 375,
+      "null_count": 0,
+      "distinct_count": 1
+    },
+    {
+      "table": "collateral_allocation",
+      "column": "allocation_id",
+      "row_count": 415,
+      "null_count": 0,
+      "distinct_count": 415
+    },
+    {
+      "table": "collateral_allocation",
+      "column": "collateral_id",
+      "row_count": 415,
+      "null_count": 0,
+      "distinct_count": 375
+    },
+    {
+      "table": "collateral_allocation",
+      "column": "exposure_id",
+      "row_count": 415,
+      "null_count": 0,
+      "distinct_count": 415
+    },
+    {
+      "table": "collateral_allocation",
+      "column": "allocated_value",
+      "row_count": 415,
+      "null_count": 0,
+      "distinct_count": 375
+    },
+    {
+      "table": "collateral_allocation",
+      "column": "allocation_pct",
+      "row_count": 415,
+      "null_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "table": "collateral_allocation",
+      "column": "seniority_rank",
+      "row_count": 415,
+      "null_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "table": "collateral_allocation",
+      "column": "allocation_method",
+      "row_count": 415,
+      "null_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "table": "collateral_allocation",
+      "column": "effective_date",
+      "row_count": 415,
+      "null_count": 0,
+      "distinct_count": 329
+    },
+    {
+      "table": "collateral_allocation",
+      "column": "expiry_date",
+      "row_count": 415,
+      "null_count": 0,
+      "distinct_count": 384
+    },
+    {
+      "table": "collateral_allocation",
+      "column": "is_active",
+      "row_count": 415,
+      "null_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "table": "collateral_allocation",
+      "column": "created_at",
+      "row_count": 415,
+      "null_count": 0,
+      "distinct_count": 415
+    },
+    {
+      "table": "collateral_allocation",
+      "column": "source_system",
+      "row_count": 415,
+      "null_count": 0,
+      "distinct_count": 1
+    },
+    {
+      "table": "credit_event",
+      "column": "event_id",
+      "row_count": 118,
+      "null_count": 0,
+      "distinct_count": 118
+    },
+    {
+      "table": "credit_event",
+      "column": "customer_id",
+      "row_count": 118,
+      "null_count": 0,
+      "distinct_count": 100
+    },
+    {
+      "table": "credit_event",
+      "column": "exposure_id",
+      "row_count": 118,
+      "null_count": 12,
+      "distinct_count": 106
+    },
+    {
+      "table": "credit_event",
+      "column": "event_type",
+      "row_count": 118,
+      "null_count": 0,
+      "distinct_count": 5
+    },
+    {
+      "table": "credit_event",
+      "column": "restructure_type",
+      "row_count": 118,
+      "null_count": 99,
+      "distinct_count": 3
+    },
+    {
+      "table": "credit_event",
+      "column": "default_definition",
+      "row_count": 118,
+      "null_count": 103,
+      "distinct_count": 1
+    },
+    {
+      "table": "credit_event",
+      "column": "event_date",
+      "row_count": 118,
+      "null_count": 0,
+      "distinct_count": 104
+    },
+    {
+      "table": "credit_event",
+      "column": "identification_date",
+      "row_count": 118,
+      "null_count": 0,
+      "distinct_count": 101
+    },
+    {
+      "table": "credit_event",
+      "column": "resolution_date",
+      "row_count": 118,
+      "null_count": 86,
+      "distinct_count": 32
+    },
+    {
+      "table": "credit_event",
+      "column": "days_past_due",
+      "row_count": 118,
+      "null_count": 0,
+      "distinct_count": 23
+    },
+    {
+      "table": "credit_event",
+      "column": "past_due_amount",
+      "row_count": 118,
+      "null_count": 0,
+      "distinct_count": 103
+    },
+    {
+      "table": "credit_event",
+      "column": "exposure_at_event",
+      "row_count": 118,
+      "null_count": 0,
+      "distinct_count": 107
+    },
+    {
+      "table": "credit_event",
+      "column": "concession_flag",
+      "row_count": 118,
+      "null_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "table": "credit_event",
+      "column": "recovery_amount",
+      "row_count": 118,
+      "null_count": 0,
+      "distinct_count": 16
+    },
+    {
+      "table": "credit_event",
+      "column": "loss_amount",
+      "row_count": 118,
+      "null_count": 0,
+      "distinct_count": 16
+    },
+    {
+      "table": "credit_event",
+      "column": "event_status",
+      "row_count": 118,
+      "null_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "table": "credit_event",
+      "column": "created_at",
+      "row_count": 118,
+      "null_count": 0,
+      "distinct_count": 118
+    },
+    {
+      "table": "credit_event",
+      "column": "updated_at",
+      "row_count": 118,
+      "null_count": 0,
+      "distinct_count": 116
+    },
+    {
+      "table": "credit_event",
+      "column": "source_system",
+      "row_count": 118,
+      "null_count": 0,
+      "distinct_count": 1
+    },
+    {
+      "table": "credit_exposure",
+      "column": "exposure_id",
+      "row_count": 935,
+      "null_count": 0,
+      "distinct_count": 935
+    },
+    {
+      "table": "credit_exposure",
+      "column": "customer_id",
+      "row_count": 935,
+      "null_count": 0,
+      "distinct_count": 500
+    },
+    {
+      "table": "credit_exposure",
+      "column": "facility_id",
+      "row_count": 935,
+      "null_count": 40,
+      "distinct_count": 724
+    },
+    {
+      "table": "credit_exposure",
+      "column": "exposure_reference",
+      "row_count": 935,
+      "null_count": 0,
+      "distinct_count": 935
+    },
+    {
+      "table": "credit_exposure",
+      "column": "product_type",
+      "row_count": 935,
+      "null_count": 0,
+      "distinct_count": 6
+    },
+    {
+      "table": "credit_exposure",
+      "column": "product_sub_type",
+      "row_count": 935,
+      "null_count": 0,
+      "distinct_count": 6
+    },
+    {
+      "table": "credit_exposure",
+      "column": "asset_class",
+      "row_count": 935,
+      "null_count": 0,
+      "distinct_count": 3
+    },
+    {
+      "table": "credit_exposure",
+      "column": "collateral_type",
+      "row_count": 935,
+      "null_count": 0,
+      "distinct_count": 5
+    },
+    {
+      "table": "credit_exposure",
+      "column": "currency",
+      "row_count": 935,
+      "null_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "table": "credit_exposure",
+      "column": "original_amount",
+      "row_count": 935,
+      "null_count": 0,
+      "distinct_count": 922
+    },
+    {
+      "table": "credit_exposure",
+      "column": "outstanding_balance",
+      "row_count": 935,
+      "null_count": 0,
+      "distinct_count": 927
+    },
+    {
+      "table": "credit_exposure",
+      "column": "accrued_interest",
+      "row_count": 935,
+      "null_count": 0,
+      "distinct_count": 474
+    },
+    {
+      "table": "credit_exposure",
+      "column": "undrawn_balance",
+      "row_count": 935,
+      "null_count": 0,
+      "distinct_count": 719
+    },
+    {
+      "table": "credit_exposure",
+      "column": "interest_rate",
+      "row_count": 935,
+      "null_count": 0,
+      "distinct_count": 728
+    },
+    {
+      "table": "credit_exposure",
+      "column": "effective_interest_rate",
+      "row_count": 935,
+      "null_count": 0,
+      "distinct_count": 885
+    },
+    {
+      "table": "credit_exposure",
+      "column": "origination_date",
+      "row_count": 935,
+      "null_count": 0,
+      "distinct_count": 830
+    },
+    {
+      "table": "credit_exposure",
+      "column": "maturity_date",
+      "row_count": 935,
+      "null_count": 0,
+      "distinct_count": 886
+    },
+    {
+      "table": "credit_exposure",
+      "column": "first_payment_date",
+      "row_count": 935,
+      "null_count": 0,
+      "distinct_count": 830
+    },
+    {
+      "table": "credit_exposure",
+      "column": "last_payment_date",
+      "row_count": 935,
+      "null_count": 0,
+      "distinct_count": 49
+    },
+    {
+      "table": "credit_exposure",
+      "column": "ifrs9_stage",
+      "row_count": 935,
+      "null_count": 0,
+      "distinct_count": 3
+    },
+    {
+      "table": "credit_exposure",
+      "column": "stage_change_date",
+      "row_count": 935,
+      "null_count": 800,
+      "distinct_count": 114
+    },
+    {
+      "table": "credit_exposure",
+      "column": "sicr_flag",
+      "row_count": 935,
+      "null_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "table": "credit_exposure",
+      "column": "forbearance_flag",
+      "row_count": 935,
+      "null_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "table": "credit_exposure",
+      "column": "days_past_due",
+      "row_count": 935,
+      "null_count": 0,
+      "distinct_count": 23
+    },
+    {
+      "table": "credit_exposure",
+      "column": "ecl_12m",
+      "row_count": 935,
+      "null_count": 0,
+      "distinct_count": 432
+    },
+    {
+      "table": "credit_exposure",
+      "column": "ecl_lifetime",
+      "row_count": 935,
+      "null_count": 0,
+      "distinct_count": 534
+    },
+    {
+      "table": "credit_exposure",
+      "column": "exposure_status",
+      "row_count": 935,
+      "null_count": 0,
+      "distinct_count": 3
+    },
+    {
+      "table": "credit_exposure",
+      "column": "write_off_date",
+      "row_count": 935,
+      "null_count": 933,
+      "distinct_count": 2
+    },
+    {
+      "table": "credit_exposure",
+      "column": "write_off_amount",
+      "row_count": 935,
+      "null_count": 933,
+      "distinct_count": 2
+    },
+    {
+      "table": "credit_exposure",
+      "column": "reporting_date",
+      "row_count": 935,
+      "null_count": 0,
+      "distinct_count": 1
+    },
+    {
+      "table": "credit_exposure",
+      "column": "created_at",
+      "row_count": 935,
+      "null_count": 0,
+      "distinct_count": 935
+    },
+    {
+      "table": "credit_exposure",
+      "column": "updated_at",
+      "row_count": 935,
+      "null_count": 0,
+      "distinct_count": 696
+    },
+    {
+      "table": "credit_exposure",
+      "column": "source_system",
+      "row_count": 935,
+      "null_count": 0,
+      "distinct_count": 1
+    },
+    {
+      "table": "credit_facility",
+      "column": "facility_id",
+      "row_count": 721,
+      "null_count": 0,
+      "distinct_count": 721
+    },
+    {
+      "table": "credit_facility",
+      "column": "customer_id",
+      "row_count": 721,
+      "null_count": 0,
+      "distinct_count": 500
+    },
+    {
+      "table": "credit_facility",
+      "column": "facility_reference",
+      "row_count": 721,
+      "null_count": 0,
+      "distinct_count": 721
+    },
+    {
+      "table": "credit_facility",
+      "column": "facility_type",
+      "row_count": 721,
+      "null_count": 0,
+      "distinct_count": 6
+    },
+    {
+      "table": "credit_facility",
+      "column": "sub_product",
+      "row_count": 721,
+      "null_count": 0,
+      "distinct_count": 6
+    },
+    {
+      "table": "credit_facility",
+      "column": "currency",
+      "row_count": 721,
+      "null_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "table": "credit_facility",
+      "column": "reporting_currency",
+      "row_count": 721,
+      "null_count": 0,
+      "distinct_count": 1
+    },
+    {
+      "table": "credit_facility",
+      "column": "approved_limit",
+      "row_count": 721,
+      "null_count": 0,
+      "distinct_count": 719
+    },
+    {
+      "table": "credit_facility",
+      "column": "drawn_amount",
+      "row_count": 721,
+      "null_count": 0,
+      "distinct_count": 719
+    },
+    {
+      "table": "credit_facility",
+      "column": "undrawn_amount",
+      "row_count": 721,
+      "null_count": 0,
+      "distinct_count": 718
+    },
+    {
+      "table": "credit_facility",
+      "column": "credit_conversion_factor",
+      "row_count": 721,
+      "null_count": 0,
+      "distinct_count": 3
+    },
+    {
+      "table": "credit_facility",
+      "column": "contingent_liability_amt",
+      "row_count": 721,
+      "null_count": 0,
+      "distinct_count": 715
+    },
+    {
+      "table": "credit_facility",
+      "column": "base_rate_type",
+      "row_count": 721,
+      "null_count": 0,
+      "distinct_count": 4
+    },
+    {
+      "table": "credit_facility",
+      "column": "margin_rate",
+      "row_count": 721,
+      "null_count": 0,
+      "distinct_count": 674
+    },
+    {
+      "table": "credit_facility",
+      "column": "effective_rate",
+      "row_count": 721,
+      "null_count": 0,
+      "distinct_count": 691
+    },
+    {
+      "table": "credit_facility",
+      "column": "approval_date",
+      "row_count": 721,
+      "null_count": 0,
+      "distinct_count": 661
+    },
+    {
+      "table": "credit_facility",
+      "column": "start_date",
+      "row_count": 721,
+      "null_count": 0,
+      "distinct_count": 653
+    },
+    {
+      "table": "credit_facility",
+      "column": "expiry_date",
+      "row_count": 721,
+      "null_count": 0,
+      "distinct_count": 699
+    },
+    {
+      "table": "credit_facility",
+      "column": "review_date",
+      "row_count": 721,
+      "null_count": 0,
+      "distinct_count": 561
+    },
+    {
+      "table": "credit_facility",
+      "column": "facility_status",
+      "row_count": 721,
+      "null_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "table": "credit_facility",
+      "column": "is_committed",
+      "row_count": 721,
+      "null_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "table": "credit_facility",
+      "column": "is_syndicated",
+      "row_count": 721,
+      "null_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "table": "credit_facility",
+      "column": "syndicate_share_pct",
+      "row_count": 721,
+      "null_count": 0,
+      "distinct_count": 12
+    },
+    {
+      "table": "credit_facility",
+      "column": "created_at",
+      "row_count": 721,
+      "null_count": 0,
+      "distinct_count": 721
+    },
+    {
+      "table": "credit_facility",
+      "column": "updated_at",
+      "row_count": 721,
+      "null_count": 0,
+      "distinct_count": 718
+    },
+    {
+      "table": "credit_facility",
+      "column": "source_system",
+      "row_count": 721,
+      "null_count": 0,
+      "distinct_count": 1
+    },
+    {
+      "table": "customer",
+      "column": "customer_id",
+      "row_count": 503,
+      "null_count": 0,
+      "distinct_count": 500
+    },
+    {
+      "table": "customer",
+      "column": "customer_type",
+      "row_count": 503,
+      "null_count": 0,
+      "distinct_count": 3
+    },
+    {
+      "table": "customer",
+      "column": "customer_name",
+      "row_count": 503,
+      "null_count": 0,
+      "distinct_count": 227
+    },
+    {
+      "table": "customer",
+      "column": "short_name",
+      "row_count": 503,
+      "null_count": 0,
+      "distinct_count": 500
+    },
+    {
+      "table": "customer",
+      "column": "industry_code",
+      "row_count": 503,
+      "null_count": 0,
+      "distinct_count": 8
+    },
+    {
+      "table": "customer",
+      "column": "industry_desc",
+      "row_count": 503,
+      "null_count": 0,
+      "distinct_count": 8
+    },
+    {
+      "table": "customer",
+      "column": "customer_segment",
+      "row_count": 503,
+      "null_count": 0,
+      "distinct_count": 7
+    },
+    {
+      "table": "customer",
+      "column": "country_code",
+      "row_count": 503,
+      "null_count": 0,
+      "distinct_count": 6
+    },
+    {
+      "table": "customer",
+      "column": "domicile_country",
+      "row_count": 503,
+      "null_count": 0,
+      "distinct_count": 6
+    },
+    {
+      "table": "customer",
+      "column": "legal_entity_id",
+      "row_count": 503,
+      "null_count": 365,
+      "distinct_count": 138
+    },
+    {
+      "table": "customer",
+      "column": "internal_rating",
+      "row_count": 503,
+      "null_count": 0,
+      "distinct_count": 14
+    },
+    {
+      "table": "customer",
+      "column": "external_rating",
+      "row_count": 503,
+      "null_count": 468,
+      "distinct_count": 13
+    },
+    {
+      "table": "customer",
+      "column": "rating_agency",
+      "row_count": 503,
+      "null_count": 468,
+      "distinct_count": 3
+    },
+    {
+      "table": "customer",
+      "column": "pd_band",
+      "row_count": 503,
+      "null_count": 0,
+      "distinct_count": 7
+    },
+    {
+      "table": "customer",
+      "column": "is_defaulted",
+      "row_count": 503,
+      "null_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "table": "customer",
+      "column": "default_date",
+      "row_count": 503,
+      "null_count": 495,
+      "distinct_count": 8
+    },
+    {
+      "table": "customer",
+      "column": "watchlist_flag",
+      "row_count": 503,
+      "null_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "table": "customer",
+      "column": "relationship_manager",
+      "row_count": 503,
+      "null_count": 0,
+      "distinct_count": 60
+    },
+    {
+      "table": "customer",
+      "column": "business_unit",
+      "row_count": 503,
+      "null_count": 0,
+      "distinct_count": 3
+    },
+    {
+      "table": "customer",
+      "column": "group_parent_id",
+      "row_count": 503,
+      "null_count": 488,
+      "distinct_count": 13
+    },
+    {
+      "table": "customer",
+      "column": "onboarding_date",
+      "row_count": 503,
+      "null_count": 0,
+      "distinct_count": 469
+    },
+    {
+      "table": "customer",
+      "column": "last_review_date",
+      "row_count": 503,
+      "null_count": 0,
+      "distinct_count": 296
+    },
+    {
+      "table": "customer",
+      "column": "customer_status",
+      "row_count": 503,
+      "null_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "table": "customer",
+      "column": "created_at",
+      "row_count": 503,
+      "null_count": 0,
+      "distinct_count": 500
+    },
+    {
+      "table": "customer",
+      "column": "updated_at",
+      "row_count": 503,
+      "null_count": 0,
+      "distinct_count": 497
+    },
+    {
+      "table": "customer",
+      "column": "source_system",
+      "row_count": 503,
+      "null_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "table": "risk_assessment",
+      "column": "assessment_id",
+      "row_count": 765,
+      "null_count": 0,
+      "distinct_count": 765
+    },
+    {
+      "table": "risk_assessment",
+      "column": "customer_id",
+      "row_count": 765,
+      "null_count": 0,
+      "distinct_count": 500
+    },
+    {
+      "table": "risk_assessment",
+      "column": "exposure_id",
+      "row_count": 765,
+      "null_count": 500,
+      "distinct_count": 265
+    },
+    {
+      "table": "risk_assessment",
+      "column": "model_id",
+      "row_count": 765,
+      "null_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "table": "risk_assessment",
+      "column": "model_name",
+      "row_count": 765,
+      "null_count": 0,
+      "distinct_count": 4
+    },
+    {
+      "table": "risk_assessment",
+      "column": "model_version",
+      "row_count": 765,
+      "null_count": 0,
+      "distinct_count": 5
+    },
+    {
+      "table": "risk_assessment",
+      "column": "model_type",
+      "row_count": 765,
+      "null_count": 0,
+      "distinct_count": 3
+    },
+    {
+      "table": "risk_assessment",
+      "column": "assessment_type",
+      "row_count": 765,
+      "null_count": 0,
+      "distinct_count": 4
+    },
+    {
+      "table": "risk_assessment",
+      "column": "rating_grade",
+      "row_count": 765,
+      "null_count": 0,
+      "distinct_count": 14
+    },
+    {
+      "table": "risk_assessment",
+      "column": "rating_score",
+      "row_count": 765,
+      "null_count": 0,
+      "distinct_count": 495
+    },
+    {
+      "table": "risk_assessment",
+      "column": "pd_point_estimate",
+      "row_count": 765,
+      "null_count": 0,
+      "distinct_count": 14
+    },
+    {
+      "table": "risk_assessment",
+      "column": "pd_lower_bound",
+      "row_count": 765,
+      "null_count": 0,
+      "distinct_count": 28
+    },
+    {
+      "table": "risk_assessment",
+      "column": "pd_upper_bound",
+      "row_count": 765,
+      "null_count": 0,
+      "distinct_count": 27
+    },
+    {
+      "table": "risk_assessment",
+      "column": "pd_through_the_cycle",
+      "row_count": 765,
+      "null_count": 0,
+      "distinct_count": 14
+    },
+    {
+      "table": "risk_assessment",
+      "column": "pd_point_in_time",
+      "row_count": 765,
+      "null_count": 0,
+      "distinct_count": 737
+    },
+    {
+      "table": "risk_assessment",
+      "column": "assessed_by",
+      "row_count": 765,
+      "null_count": 0,
+      "distinct_count": 41
+    },
+    {
+      "table": "risk_assessment",
+      "column": "approved_by",
+      "row_count": 765,
+      "null_count": 0,
+      "distinct_count": 13
+    },
+    {
+      "table": "risk_assessment",
+      "column": "assessment_date",
+      "row_count": 765,
+      "null_count": 0,
+      "distinct_count": 332
+    },
+    {
+      "table": "risk_assessment",
+      "column": "valid_from",
+      "row_count": 765,
+      "null_count": 0,
+      "distinct_count": 332
+    },
+    {
+      "table": "risk_assessment",
+      "column": "valid_to",
+      "row_count": 765,
+      "null_count": 0,
+      "distinct_count": 355
+    },
+    {
+      "table": "risk_assessment",
+      "column": "override_flag",
+      "row_count": 765,
+      "null_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "table": "risk_assessment",
+      "column": "override_reason",
+      "row_count": 765,
+      "null_count": 723,
+      "distinct_count": 1
+    },
+    {
+      "table": "risk_assessment",
+      "column": "created_at",
+      "row_count": 765,
+      "null_count": 0,
+      "distinct_count": 765
+    },
+    {
+      "table": "risk_assessment",
+      "column": "source_system",
+      "row_count": 765,
+      "null_count": 0,
+      "distinct_count": 1
+    },
+    {
+      "table": "risk_metric_snapshot",
+      "column": "metric_id",
+      "row_count": 2805,
+      "null_count": 0,
+      "distinct_count": 2805
+    },
+    {
+      "table": "risk_metric_snapshot",
+      "column": "exposure_id",
+      "row_count": 2805,
+      "null_count": 0,
+      "distinct_count": 935
+    },
+    {
+      "table": "risk_metric_snapshot",
+      "column": "customer_id",
+      "row_count": 2805,
+      "null_count": 0,
+      "distinct_count": 500
+    },
+    {
+      "table": "risk_metric_snapshot",
+      "column": "reporting_date",
+      "row_count": 2805,
+      "null_count": 0,
+      "distinct_count": 3
+    },
+    {
+      "table": "risk_metric_snapshot",
+      "column": "pd_value",
+      "row_count": 2805,
+      "null_count": 0,
+      "distinct_count": 14
+    },
+    {
+      "table": "risk_metric_snapshot",
+      "column": "pd_type",
+      "row_count": 2805,
+      "null_count": 0,
+      "distinct_count": 1
+    },
+    {
+      "table": "risk_metric_snapshot",
+      "column": "lgd_value",
+      "row_count": 2805,
+      "null_count": 0,
+      "distinct_count": 35
+    },
+    {
+      "table": "risk_metric_snapshot",
+      "column": "lgd_type",
+      "row_count": 2805,
+      "null_count": 0,
+      "distinct_count": 1
+    },
+    {
+      "table": "risk_metric_snapshot",
+      "column": "ead_value",
+      "row_count": 2805,
+      "null_count": 0,
+      "distinct_count": 929
+    },
+    {
+      "table": "risk_metric_snapshot",
+      "column": "maturity_years",
+      "row_count": 2805,
+      "null_count": 0,
+      "distinct_count": 461
+    },
+    {
+      "table": "risk_metric_snapshot",
+      "column": "ecl_12m",
+      "row_count": 2805,
+      "null_count": 0,
+      "distinct_count": 432
+    },
+    {
+      "table": "risk_metric_snapshot",
+      "column": "ecl_lifetime",
+      "row_count": 2805,
+      "null_count": 0,
+      "distinct_count": 534
+    },
+    {
+      "table": "risk_metric_snapshot",
+      "column": "ecl_applied",
+      "row_count": 2805,
+      "null_count": 0,
+      "distinct_count": 451
+    },
+    {
+      "table": "risk_metric_snapshot",
+      "column": "discount_rate",
+      "row_count": 2805,
+      "null_count": 0,
+      "distinct_count": 885
+    },
+    {
+      "table": "risk_metric_snapshot",
+      "column": "ifrs9_stage",
+      "row_count": 2805,
+      "null_count": 0,
+      "distinct_count": 3
+    },
+    {
+      "table": "risk_metric_snapshot",
+      "column": "rwa_amount",
+      "row_count": 2805,
+      "null_count": 0,
+      "distinct_count": 910
+    },
+    {
+      "table": "risk_metric_snapshot",
+      "column": "capital_requirement",
+      "row_count": 2805,
+      "null_count": 0,
+      "distinct_count": 726
+    },
+    {
+      "table": "risk_metric_snapshot",
+      "column": "risk_weight_pct",
+      "row_count": 2805,
+      "null_count": 0,
+      "distinct_count": 61
+    },
+    {
+      "table": "risk_metric_snapshot",
+      "column": "approach",
+      "row_count": 2805,
+      "null_count": 0,
+      "distinct_count": 1
+    },
+    {
+      "table": "risk_metric_snapshot",
+      "column": "pd_model_version",
+      "row_count": 2805,
+      "null_count": 0,
+      "distinct_count": 1
+    },
+    {
+      "table": "risk_metric_snapshot",
+      "column": "lgd_model_version",
+      "row_count": 2805,
+      "null_count": 0,
+      "distinct_count": 1
+    },
+    {
+      "table": "risk_metric_snapshot",
+      "column": "calculation_run_id",
+      "row_count": 2805,
+      "null_count": 0,
+      "distinct_count": 3
+    },
+    {
+      "table": "risk_metric_snapshot",
+      "column": "created_at",
+      "row_count": 2805,
+      "null_count": 0,
+      "distinct_count": 2098
+    },
+    {
+      "table": "risk_metric_snapshot",
+      "column": "source_system",
+      "row_count": 2805,
+      "null_count": 0,
+      "distinct_count": 1
+    }
+  ],
+  "keys": [
+    {
+      "table": "collateral",
+      "columns": [
+        "collateral_id"
+      ],
+      "row_count": 375,
+      "distinct_count": 375
+    },
+    {
+      "table": "collateral_allocation",
+      "columns": [
+        "allocation_id"
+      ],
+      "row_count": 415,
+      "distinct_count": 415
+    },
+    {
+      "table": "credit_event",
+      "columns": [
+        "event_id"
+      ],
+      "row_count": 118,
+      "distinct_count": 118
+    },
+    {
+      "table": "credit_exposure",
+      "columns": [
+        "exposure_id"
+      ],
+      "row_count": 935,
+      "distinct_count": 935
+    },
+    {
+      "table": "credit_facility",
+      "columns": [
+        "facility_id"
+      ],
+      "row_count": 721,
+      "distinct_count": 721
+    },
+    {
+      "table": "customer",
+      "columns": [
+        "customer_id"
+      ],
+      "row_count": 503,
+      "distinct_count": 500
+    },
+    {
+      "table": "risk_assessment",
+      "columns": [
+        "assessment_id"
+      ],
+      "row_count": 765,
+      "distinct_count": 765
+    },
+    {
+      "table": "risk_metric_snapshot",
+      "columns": [
+        "metric_id"
+      ],
+      "row_count": 2805,
+      "distinct_count": 2805
+    }
+  ],
+  "relationships": [
+    {
+      "from_entity": "collateral",
+      "from_column": "customer_id",
+      "to_entity": "customer",
+      "to_column": "customer_id",
+      "child_row_count": 375,
+      "null_count": 0,
+      "orphan_count": 0,
+      "max_children_per_parent": 1
+    },
+    {
+      "from_entity": "collateral_allocation",
+      "from_column": "collateral_id",
+      "to_entity": "collateral",
+      "to_column": "collateral_id",
+      "child_row_count": 415,
+      "null_count": 0,
+      "orphan_count": 5,
+      "max_children_per_parent": 2
+    },
+    {
+      "from_entity": "collateral_allocation",
+      "from_column": "exposure_id",
+      "to_entity": "credit_exposure",
+      "to_column": "exposure_id",
+      "child_row_count": 415,
+      "null_count": 0,
+      "orphan_count": 0,
+      "max_children_per_parent": 1
+    },
+    {
+      "from_entity": "credit_event",
+      "from_column": "customer_id",
+      "to_entity": "customer",
+      "to_column": "customer_id",
+      "child_row_count": 118,
+      "null_count": 0,
+      "orphan_count": 0,
+      "max_children_per_parent": 4
+    },
+    {
+      "from_entity": "credit_event",
+      "from_column": "exposure_id",
+      "to_entity": "credit_exposure",
+      "to_column": "exposure_id",
+      "child_row_count": 118,
+      "null_count": 12,
+      "orphan_count": 0,
+      "max_children_per_parent": 1
+    },
+    {
+      "from_entity": "credit_exposure",
+      "from_column": "customer_id",
+      "to_entity": "customer",
+      "to_column": "customer_id",
+      "child_row_count": 935,
+      "null_count": 0,
+      "orphan_count": 0,
+      "max_children_per_parent": 6
+    },
+    {
+      "from_entity": "credit_exposure",
+      "from_column": "facility_id",
+      "to_entity": "credit_facility",
+      "to_column": "facility_id",
+      "child_row_count": 935,
+      "null_count": 40,
+      "orphan_count": 12,
+      "max_children_per_parent": 2
+    },
+    {
+      "from_entity": "credit_facility",
+      "from_column": "customer_id",
+      "to_entity": "customer",
+      "to_column": "customer_id",
+      "child_row_count": 721,
+      "null_count": 0,
+      "orphan_count": 0,
+      "max_children_per_parent": 3
+    },
+    {
+      "from_entity": "risk_assessment",
+      "from_column": "customer_id",
+      "to_entity": "customer",
+      "to_column": "customer_id",
+      "child_row_count": 765,
+      "null_count": 0,
+      "orphan_count": 0,
+      "max_children_per_parent": 4
+    },
+    {
+      "from_entity": "risk_assessment",
+      "from_column": "exposure_id",
+      "to_entity": "credit_exposure",
+      "to_column": "exposure_id",
+      "child_row_count": 765,
+      "null_count": 500,
+      "orphan_count": 0,
+      "max_children_per_parent": 1
+    },
+    {
+      "from_entity": "risk_metric_snapshot",
+      "from_column": "customer_id",
+      "to_entity": "customer",
+      "to_column": "customer_id",
+      "child_row_count": 2805,
+      "null_count": 0,
+      "orphan_count": 0,
+      "max_children_per_parent": 18
+    },
+    {
+      "from_entity": "risk_metric_snapshot",
+      "from_column": "exposure_id",
+      "to_entity": "credit_exposure",
+      "to_column": "exposure_id",
+      "child_row_count": 2805,
+      "null_count": 0,
+      "orphan_count": 0,
+      "max_children_per_parent": 3
+    },
+    {
+      "from_entity": "customer",
+      "from_column": "group_parent_id",
+      "to_entity": "customer",
+      "to_column": "customer_id",
+      "child_row_count": 503,
+      "null_count": 488,
+      "orphan_count": 0,
+      "max_children_per_parent": 2
+    }
+  ],
+  "findings": [
+    {
+      "severity": "error",
+      "target": "collateral_allocation.collateral_id",
+      "message": "5 of 415 rows reference a collateral that does not exist. The constraint is declared NOT ENFORCED, so nothing prevented this."
+    },
+    {
+      "severity": "error",
+      "target": "credit_exposure.facility_id",
+      "message": "12 of 935 rows reference a credit_facility that does not exist. The constraint is declared NOT ENFORCED, so nothing prevented this."
+    },
+    {
+      "severity": "error",
+      "target": "customer.customer_id",
+      "message": "3 duplicate primary key value(s) across 503 rows. The key is declared NOT ENFORCED."
+    },
+    {
+      "severity": "info",
+      "target": "collateral.currency",
+      "message": "Only one distinct value across 375 rows \u2014 the column carries no information as loaded."
+    },
+    {
+      "severity": "info",
+      "target": "collateral.customer_id",
+      "message": "Modelled one-to-many, but no parent has more than one child in this snapshot \u2014 it behaves as one-to-one. The model is left as declared, since the constraint still permits many."
+    },
+    {
+      "severity": "info",
+      "target": "collateral_allocation.exposure_id",
+      "message": "Modelled one-to-many, but no parent has more than one child in this snapshot \u2014 it behaves as one-to-one. The model is left as declared, since the constraint still permits many."
+    },
+    {
+      "severity": "info",
+      "target": "credit_event.exposure_id",
+      "message": "Modelled one-to-many, but no parent has more than one child in this snapshot \u2014 it behaves as one-to-one. The model is left as declared, since the constraint still permits many."
+    },
+    {
+      "severity": "info",
+      "target": "credit_exposure.reporting_date",
+      "message": "Only one distinct value across 935 rows \u2014 the column carries no information as loaded."
+    },
+    {
+      "severity": "info",
+      "target": "risk_assessment.exposure_id",
+      "message": "Modelled one-to-many, but no parent has more than one child in this snapshot \u2014 it behaves as one-to-one. The model is left as declared, since the constraint still permits many."
+    },
+    {
+      "severity": "info",
+      "target": "risk_metric_snapshot.approach",
+      "message": "Only one distinct value across 2,805 rows \u2014 the column carries no information as loaded."
+    },
+    {
+      "severity": "info",
+      "target": "risk_metric_snapshot.lgd_model_version",
+      "message": "Only one distinct value across 2,805 rows \u2014 the column carries no information as loaded."
+    },
+    {
+      "severity": "info",
+      "target": "risk_metric_snapshot.lgd_type",
+      "message": "Only one distinct value across 2,805 rows \u2014 the column carries no information as loaded."
+    },
+    {
+      "severity": "info",
+      "target": "risk_metric_snapshot.pd_model_version",
+      "message": "Only one distinct value across 2,805 rows \u2014 the column carries no information as loaded."
+    },
+    {
+      "severity": "info",
+      "target": "risk_metric_snapshot.pd_type",
+      "message": "Only one distinct value across 2,805 rows \u2014 the column carries no information as loaded."
+    },
+    {
+      "severity": "warning",
+      "target": "collateral.market_value",
+      "message": "Glossary marks this mandatory, but 17 rows (4.5%) are null."
+    }
+  ]
+}

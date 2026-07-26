@@ -2,7 +2,7 @@
   "model_type": "PDM",
   "project_id": "automated-data-modeling",
   "dataset_id": "reverse_data_modelling_poc",
-  "generated_at": "2026-07-26T19:02:58.009764Z",
+  "generated_at": "2026-07-26T19:49:15.695741Z",
   "entities": [
     {
       "name": "collateral",
@@ -264,7 +264,7 @@
       ],
       "partition_column": null,
       "clustering_fields": [],
-      "row_count": null,
+      "row_count": 375,
       "last_modified": null,
       "is_junction": false
     },
@@ -401,7 +401,7 @@
       ],
       "partition_column": null,
       "clustering_fields": [],
-      "row_count": null,
+      "row_count": 415,
       "last_modified": null,
       "is_junction": false
     },
@@ -443,7 +443,7 @@
             "column": "exposure_id"
           },
           "description": null,
-          "key_provenance": "declared"
+          "key_provenance": "profiled"
         },
         {
           "name": "event_type",
@@ -608,7 +608,7 @@
       ],
       "partition_column": null,
       "clustering_fields": [],
-      "row_count": null,
+      "row_count": 118,
       "last_modified": null,
       "is_junction": false
     },
@@ -650,7 +650,7 @@
             "column": "facility_id"
           },
           "description": null,
-          "key_provenance": "declared"
+          "key_provenance": "profiled"
         },
         {
           "name": "exposure_reference",
@@ -955,7 +955,7 @@
       ],
       "partition_column": null,
       "clustering_fields": [],
-      "row_count": null,
+      "row_count": 935,
       "last_modified": null,
       "is_junction": false
     },
@@ -1229,7 +1229,7 @@
       ],
       "partition_column": null,
       "clustering_fields": [],
-      "row_count": null,
+      "row_count": 721,
       "last_modified": null,
       "is_junction": false
     },
@@ -1438,7 +1438,7 @@
             "column": "customer_id"
           },
           "description": null,
-          "key_provenance": "heuristic"
+          "key_provenance": "profiled"
         },
         {
           "name": "onboarding_date",
@@ -1503,7 +1503,7 @@
       ],
       "partition_column": null,
       "clustering_fields": [],
-      "row_count": null,
+      "row_count": 503,
       "last_modified": null,
       "is_junction": false
     },
@@ -1545,7 +1545,7 @@
             "column": "exposure_id"
           },
           "description": null,
-          "key_provenance": "declared"
+          "key_provenance": "profiled"
         },
         {
           "name": "model_id",
@@ -1760,7 +1760,7 @@
       ],
       "partition_column": null,
       "clustering_fields": [],
-      "row_count": null,
+      "row_count": 765,
       "last_modified": null,
       "is_junction": false
     },
@@ -2017,7 +2017,7 @@
       ],
       "partition_column": null,
       "clustering_fields": [],
-      "row_count": null,
+      "row_count": 2805,
       "last_modified": null,
       "is_junction": false
     }

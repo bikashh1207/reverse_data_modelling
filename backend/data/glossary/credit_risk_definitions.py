@@ -624,8 +624,10 @@ COLUMNS: dict[str, dict[str, Meaning]] = {
         ),
         "market_value": Meaning(
             "Current Market Value",
-            "Most recent appraised or marked value before regulatory haircut.",
-            tag="CRR",
+            "Most recent appraised or marked value before regulatory haircut. Mandatory: "
+            "collateral with no value cannot reduce exposure at default, so a null here "
+            "silently overstates capital relief.",
+            tag="CRR", nullable="NO",
             open_question="Stored as INT64. Confirm minor units versus lost decimal precision.",
         ),
         "valuation_date": Meaning(

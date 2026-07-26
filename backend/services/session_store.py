@@ -36,7 +36,7 @@ from config import settings
 # "glossary_columns" holds the column-level glossary. It lives alongside the
 # models rather than in the `glossary` table because that table is keyed by
 # business term, and a column glossary is keyed by (table, column).
-ArtifactKind = Literal["pdm", "ldm", "cdm", "glossary_columns"]
+ArtifactKind = Literal["pdm", "ldm", "cdm", "glossary_columns", "profile"]
 
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS sessions (

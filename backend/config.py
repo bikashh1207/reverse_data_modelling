@@ -28,6 +28,13 @@ class Settings(BaseSettings):
     database_path: Path = BASE_DIR / "data" / "sessions.db"
     log_dir: Path = BASE_DIR / "logs"
 
+    # --- Local data for offline profiling ---
+    # `data_dir` is the only directory the CSV profiler will read from. A
+    # request may name a subdirectory of it, but nothing outside it, so the
+    # profiling endpoint cannot be turned into a general file-read primitive.
+    data_dir: Path = BASE_DIR / "data"
+    demo_data_dir: Path = BASE_DIR / "data" / "demo"
+
     # --- Sessions ---
     # A session pins a live BigQuery client (and therefore a decrypted private
     # key) in memory. Keep the window short.
