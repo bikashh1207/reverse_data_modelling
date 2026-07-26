@@ -1,0 +1,40 @@
+# --- Secrets ---
+# A service-account key must never be committed. The app never writes one to
+# disk, but people do drop them into the repo root while testing.
+*.json.key
+service-account*.json
+sa*.json
+credentials*.json
+.env
+.env.*
+!.env.example
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- Runtime state ---
+backend/data/
+backend/logs/
+*.db
+*.db-wal
+*.db-shm
+
+# --- Node / frontend ---
+node_modules/
+dist/
+.vite/
+*.local
+
+# --- Editors / OS ---
+.DS_Store
+.idea/
+.vscode/
