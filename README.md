@@ -101,6 +101,34 @@ pytest                        # 272 tests, no credentials required
 uvicorn main:app --reload     # http://localhost:8000/docs
 ```
 
+### Connecting to a DDL file (no credentials)
+
+```bash
+curl -F "file=@backend/data/ddl/credit_risk.sql" http://localhost:8000/api/connect/ddl
+```
+
+### Connecting to BigQuery
+
+```bash
+curl -F "file=@/path/to/service-account.json" http://localhost:8000/api/connect
+# -> {"session_id": "...", "project_id": "...", ...}
+
+SID=<session_id>
+curl -H "X-Session-Id: $SID" "http://localhost:8000/api/datasets?project=bigquery-public-data"
+curl -H "X-Session-Id: $SID" "http://localhost:8000/api/tables?project=bigquery-public-data&dataset=thelook_ecommerce"
+
+curl -X POST http://localhost:8000/api/pdm/generate \
+     -H "X-Session-Id: $SID" -H "Content-Type: application/json" \
+     -d '{"project_id":"bigquery-public-data","dataset_id":"thelook_ecommerce"}'
+```
+
+The service account needs `roles/bigquery.metadataViewer` for schema reads. Add
+`roles/bigquery.jobUser` **on its own project** to additionally get row counts and
+declared PK/FK constraints — without it those enrichments are skipped rather than
+failing the request.
+
+---
+
 ## Windows notes
 
 Everything runs on Windows; two commands differ, and one default bites.
@@ -144,32 +172,6 @@ signature of exactly this.
 **Logging.** uvicorn's loggers are configured with `propagate: False`, so unhandled
 exceptions are printed to the terminal running uvicorn and never reach
 `backend/logs/app.log`. Read the console, not the file, when a request 500s.
-
-### Connecting to a DDL file (no credentials)
-
-```bash
-curl -F "file=@backend/data/ddl/credit_risk.sql" http://localhost:8000/api/connect/ddl
-```
-
-### Connecting to BigQuery
-
-```bash
-curl -F "file=@/path/to/service-account.json" http://localhost:8000/api/connect
-# -> {"session_id": "...", "project_id": "...", ...}
-
-SID=<session_id>
-curl -H "X-Session-Id: $SID" "http://localhost:8000/api/datasets?project=bigquery-public-data"
-curl -H "X-Session-Id: $SID" "http://localhost:8000/api/tables?project=bigquery-public-data&dataset=thelook_ecommerce"
-
-curl -X POST http://localhost:8000/api/pdm/generate \
-     -H "X-Session-Id: $SID" -H "Content-Type: application/json" \
-     -d '{"project_id":"bigquery-public-data","dataset_id":"thelook_ecommerce"}'
-```
-
-The service account needs `roles/bigquery.metadataViewer` for schema reads. Add
-`roles/bigquery.jobUser` **on its own project** to additionally get row counts and
-declared PK/FK constraints — without it those enrichments are skipped rather than
-failing the request.
 
 ---
 

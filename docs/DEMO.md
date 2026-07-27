@@ -62,11 +62,16 @@ cd backend && source .venv/bin/activate && uvicorn main:app --reload    # :8000
 cd frontend && npm install && npm run dev                               # :5173
 ```
 
+On Windows, activate with `.\.venv\Scripts\Activate.ps1` — `source` does not exist in
+PowerShell. See [Windows notes](../README.md#windows-notes).
+
 Then:
 
 - [ ] Open `http://localhost:5173` and **clear localStorage** so the session starts empty
       (DevTools → Application → Local Storage → delete `rdm.session_id`)
-- [ ] Confirm `http://localhost:8000/api/health` returns `{"status":"ok"}`
+- [ ] Confirm `http://127.0.0.1:8000/api/health` returns `{"status":"ok"}` — use
+      `127.0.0.1`, not `localhost`, so the check exercises the same address the dev
+      proxy uses rather than an IPv6 listener that may not be the backend
 - [ ] Have `backend/data/ddl/credit_risk.sql` and
       `backend/data/glossary/credit_risk_glossary.csv` findable in the file dialog
 - [ ] Confirm `artifacts/` is populated — that is the fallback
