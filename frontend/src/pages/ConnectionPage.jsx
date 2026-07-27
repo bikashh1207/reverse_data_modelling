@@ -169,7 +169,7 @@ export default function ConnectionPage() {
             </span>
           </div>
           <h1 className="text-xl font-bold tracking-tight text-slate-900">
-            Reverse Data Modeling Studio
+            Modaliq AI
           </h1>
           <p className="max-w-3xl text-xs leading-relaxed text-slate-600">
             Reverse-engineer verified <strong>Physical (PDM)</strong>, <strong>Logical (LDM)</strong>, 

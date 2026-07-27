@@ -50,8 +50,8 @@ export default function App() {
         <div className="mx-auto flex max-w-[1600px] items-center justify-between px-6 py-3">
           <div className="flex items-center gap-8">
             <div>
-              <h1 className="text-sm font-semibold text-slate-900">Reverse Data Modeler</h1>
-              <p className="text-xs text-slate-500">Physical &rarr; Logical &rarr; Conceptual</p>
+              <h1 className="text-sm font-bold text-slate-900">Modaliq AI</h1>
+              <p className="text-[11px] text-slate-500">Physical &rarr; Logical &rarr; Conceptual &rarr; Ontology</p>
             </div>
             <nav className="flex items-center gap-1">
               {STEPS.map(({ to, label, step }) => (
