@@ -48,15 +48,18 @@ def _load_pdm(session_id: str) -> PDM:
     return PDM.model_validate(payload)
 
 
-def _resolve_csv_directory(requested: str | None) -> Path:
-    """Resolve a CSV directory, refusing anything outside the data directory.
-
-    The request names a path, so without this check the endpoint would read any
-    directory the backend process can reach. Confining it to ``data_dir`` keeps
-    it a profiling endpoint rather than a file-disclosure one.
-    """
+def _resolve_csv_directory(requested: str | None, pdm: PDM | None = None) -> Path:
+    """Resolve a CSV directory, refusing anything outside the data directory."""
     root = settings.data_dir.resolve()
     if not requested:
+        if pdm and pdm.entities:
+            # Check subdirectories inside demo_data_dir for a matching dataset CSV folder
+            if settings.demo_data_dir.is_dir():
+                for sub_dir in settings.demo_data_dir.iterdir():
+                    if sub_dir.is_dir():
+                        matches = sum(1 for e in pdm.entities if (sub_dir / f"{e.name}.csv").exists())
+                        if matches >= max(1, len(pdm.entities) // 2):
+                            return sub_dir
         return settings.demo_data_dir
 
     asked = Path(requested)
@@ -79,7 +82,7 @@ def _build_profiler(
     pipeline demonstrable offline.
     """
     if request.csv_directory or session.bq_client is None:
-        directory = _resolve_csv_directory(request.csv_directory)
+        directory = _resolve_csv_directory(request.csv_directory, pdm=pdm)
         try:
             return CsvProfiler(directory)
         except ProfilingUnavailable as exc:
@@ -90,6 +93,7 @@ def _build_profiler(
         request.project_id or pdm.project_id,
         request.dataset_id or pdm.dataset_id,
     )
+
 
 
 @router.post("/run", response_model=ProfileReport)

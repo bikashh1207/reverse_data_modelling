@@ -103,7 +103,18 @@ class CsvProfiler:
             if frame is None:
                 logger.info("No CSV for %s; skipping it in the profile.", entity.name)
                 continue
+            entity_cols = [c.name for c in entity.columns if not is_audit_column(c.name)]
+            if entity_cols:
+                matching_cols = [c for c in entity_cols if c in frame.columns]
+                if len(matching_cols) / len(entity_cols) < 0.4:
+                    logger.warning(
+                        "CSV %s.csv does not match PDM entity %s schema; skipping.",
+                        entity.name,
+                        entity.name,
+                    )
+                    continue
             frames[entity.name] = frame.head(sample_size) if sample_size else frame
+
 
         if not frames:
             raise ProfilingUnavailable(
