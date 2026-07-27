@@ -6,7 +6,7 @@ import { useSession } from '../state/SessionContext.jsx'
 import ExportPanel from '../components/ExportPanel.jsx'
 import { svgToPdf } from '../lib/clientPdf.js'
 
-const KINDS = ['pdm', 'ldm', 'cdm']
+const KINDS = ['pdm', 'ldm', 'cdm', 'odm']
 
 export default function ExportPage() {
   const navigate = useNavigate()
@@ -18,6 +18,19 @@ export default function ExportPage() {
   const [notice, setNotice] = useState(null)
 
   const anyModel = KINDS.some((kind) => models[kind])
+
+  const downloadTurtle = async () => {
+    setBusy('turtle')
+    try {
+      const ttlText = await api.exportTurtle()
+      const blob = new Blob([ttlText], { type: 'text/turtle;charset=utf-8' })
+      downloadBlob(blob, 'ontology.ttl')
+    } catch (exc) {
+      setError(errorMessage(exc, 'Turtle export failed.'))
+    } finally {
+      setBusy(null)
+    }
+  }
 
   const downloadAll = async () => {
     setBusy('zip')
@@ -143,7 +156,17 @@ export default function ExportPage() {
         {KINDS.map((kind) => (
           <div key={kind} className="space-y-2">
             <ExportPanel kind={kind} available={Boolean(models[kind])} />
-            <div className="flex justify-end">
+            <div className="flex justify-end gap-2">
+              {kind === 'odm' && (
+                <button
+                  type="button"
+                  className="btn-secondary !py-1.5 !text-xs !bg-purple-50 !text-purple-700 hover:!bg-purple-100"
+                  disabled={!models.odm || busy === 'turtle'}
+                  onClick={downloadTurtle}
+                >
+                  {busy === 'turtle' ? 'Exporting…' : 'Export RDF Turtle (.ttl)'}
+                </button>
+              )}
               <button
                 type="button"
                 className="btn-secondary !py-1.5 !text-xs"

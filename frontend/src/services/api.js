@@ -115,6 +115,15 @@ export const api = {
     client.get('/export/all', { params: { format }, responseType: 'blob' }).then((r) => r.data),
   exportPdf: (payload) =>
     client.post('/export/pdf', payload, { responseType: 'blob' }).then((r) => r.data),
+
+  // -- chat assistant ------------------------------------------------------
+  askChat: (message, history = []) =>
+    client.post('/chat', { message, history }).then((r) => r.data),
+
+  // -- ontology (ODM) ------------------------------------------------------
+  generateOdm: () => client.post('/ontology/generate').then((r) => r.data),
+  getOdm: () => client.get('/ontology').then((r) => r.data),
+  exportTurtle: () => client.get('/ontology/turtle', { responseType: 'text' }).then((r) => r.data),
 }
 
 /** Save a Blob under a filename, the only way a browser can "write a file". */

@@ -35,6 +35,15 @@ export const MODEL_THEME = {
     text: 'text-amber-700',
     chip: 'bg-amber-100 text-amber-800',
   },
+  odm: {
+    label: 'Ontology',
+    accent: '#9333ea',
+    header: '#f3e8ff',
+    border: '#d8b4fe',
+    ring: 'ring-purple-500',
+    text: 'text-purple-700',
+    chip: 'bg-purple-100 text-purple-800',
+  },
 }
 
 /** How many attributes a node card shows before it starts counting. */
@@ -162,10 +171,51 @@ function cdmGraph(model) {
   return { nodes, edges }
 }
 
+function odmGraph(model) {
+  const nodes = (model.classes || []).map((cls) => {
+    // Find datatype properties for this class
+    const props = (model.datatype_properties || [])
+      .filter((dp) => dp.domain === cls.id)
+      .map((dp) => ({
+        name: dp.name,
+        type: dp.range.replace('xsd:', ''),
+        isPrimaryKey: dp.is_primary_key,
+        required: !dp.is_nullable,
+      }))
+
+    return {
+      id: cls.name,
+      title: cls.name,
+      subtitle: cls.label,
+      badge: 'owl:Class',
+      rows: keysFirst(props),
+      definition: cls.description,
+      meta: [`URI: ${model.base_uri || ''}${cls.name}`],
+    }
+  })
+
+  const edges = (model.object_properties || []).map((op, index) => {
+    const sourceName = op.domain.replace(':', '')
+    const targetName = op.range.replace(':', '')
+    return {
+      id: `e${index}`,
+      source: sourceName,
+      target: targetName,
+      label: op.predicate,
+      detail: `${sourceName} --[${op.predicate}]--> ${targetName}`,
+      type: op.cardinality || 'one-to-many',
+    }
+  })
+
+  return { nodes, edges }
+}
+
 export function toGraph(kind, model, profile) {
   if (!model) return { nodes: [], edges: [] }
   if (kind === 'pdm') return pdmGraph(model, profile)
   if (kind === 'ldm') return ldmGraph(model)
+  if (kind === 'cdm') return cdmGraph(model)
+  if (kind === 'odm') return odmGraph(model)
   return cdmGraph(model)
 }
 
