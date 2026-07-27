@@ -7,9 +7,15 @@ npm install
 npm run dev        # http://localhost:5173, proxying /api to :8000
 ```
 
-The dev server proxies `/api` to `http://localhost:8000`, so the browser sees a
+The dev server proxies `/api` to `http://127.0.0.1:8000`, so the browser sees a
 single origin and the session cookie stays first-party. Point it elsewhere with
 `VITE_API_TARGET`, or build against a different API root with `VITE_API_BASE`.
+
+The target is `127.0.0.1` and not `localhost` deliberately. Node resolves
+`localhost` to `::1` first while uvicorn binds IPv4 only, so on a machine where
+something else holds `[::1]:8000` — WSL and Docker Desktop both do on Windows —
+the proxy silently reaches that instead and every `/api` call fails with a bare
+500 that leaves no trace in the backend log.
 
 ## Pages
 
@@ -44,3 +50,6 @@ npm install --no-save playwright        # not a dependency; pulls a browser
 npm run dev &
 node e2e/smoke.mjs                      # CHROMIUM_PATH=… to use an existing browser
 ```
+
+On Windows, activate with `.\.venv\Scripts\Activate.ps1` and start each server in
+its own shell — PowerShell has no `&` job-control operator.

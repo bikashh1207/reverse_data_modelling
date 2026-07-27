@@ -26,6 +26,9 @@ pip install -r requirements.txt
 cd .. && python scripts/demo.py
 ```
 
+On Windows the activation line is `.\.venv\Scripts\Activate.ps1` instead — see
+[Windows notes](#windows-notes). Everything else is identical.
+
 No GCP account, no API key, no network. Roughly ten seconds later `artifacts/` holds:
 
 ```
@@ -97,6 +100,50 @@ cp .env.example .env          # only needed to enable Claude
 pytest                        # 272 tests, no credentials required
 uvicorn main:app --reload     # http://localhost:8000/docs
 ```
+
+## Windows notes
+
+Everything runs on Windows; two commands differ, and one default bites.
+
+**Activating the virtualenv.** `source` is a POSIX shell builtin and does not exist
+in PowerShell, so `source .venv/bin/activate` fails with
+`The term 'source' is not recognized`. Windows puts the scripts under `Scripts\`:
+
+```powershell
+.\.venv\Scripts\Activate.ps1     # PowerShell
+.venv\Scripts\activate.bat       # cmd.exe
+```
+
+If PowerShell refuses with `running scripts is disabled on this system`, allow
+locally-created scripts for your user once — this still blocks unsigned downloaded
+ones:
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+```
+
+**A bare 500 from every `/api` call in the browser, with nothing in the backend
+log.** The Vite proxy target resolves `localhost` to IPv6 `::1` before `127.0.0.1`,
+while uvicorn's default bind is IPv4-only. If anything else holds `[::1]:8000` —
+WSL's `wslrelay.exe` and Docker Desktop both do — the proxy reaches that instead of
+the backend, gets an empty reply, and reports it to the browser as a generic 500.
+The traceback you would expect is absent because there was never a backend request.
+
+The proxy target is therefore `127.0.0.1` rather than `localhost`. Check what holds
+the port with:
+
+```powershell
+Get-NetTCPConnection -State Listen | Where-Object LocalPort -eq 8000 |
+  Select-Object LocalAddress, OwningProcess
+```
+
+`curl.exe http://127.0.0.1:8000/api/health` answering while
+`curl.exe http://localhost:8000/api/health` hangs or returns nothing is the
+signature of exactly this.
+
+**Logging.** uvicorn's loggers are configured with `propagate: False`, so unhandled
+exceptions are printed to the terminal running uvicorn and never reach
+`backend/logs/app.log`. Read the console, not the file, when a request 500s.
 
 ### Connecting to a DDL file (no credentials)
 
