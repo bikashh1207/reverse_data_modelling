@@ -45,6 +45,16 @@ The demo dataset is a retail-banking credit-risk warehouse: `customer`,
 
 ---
 
+## Documentation
+
+| Document | For |
+| --- | --- |
+| [docs/DEMO.md](docs/DEMO.md) | Giving the demo: run-sheet, talking points, anticipated questions, fallbacks |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How it is built: diagrams, components, design decisions, API, testing |
+| [docs/SCOPE.md](docs/SCOPE.md) | What is built and what is not, and the road to production use |
+
+---
+
 ## Status
 
 | Phase | Scope | State |

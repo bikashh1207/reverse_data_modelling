@@ -1,6 +1,6 @@
 {
   "model_type": "PROFILE",
-  "generated_at": "2026-07-26T19:49:16.041826Z",
+  "generated_at": "2026-07-27T05:50:12.133680Z",
   "source": "csv:/home/user/reverse_data_modelling/backend/data/demo",
   "row_counts": {
     "collateral": 375,

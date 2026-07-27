@@ -84,7 +84,7 @@ try {
   const chips = await page.locator('header ~ * .chip, .chip').allInnerTexts()
   console.log('chips:', chips.filter((c) => /error|warning|note/i.test(c)))
   await page.waitForTimeout(1500)
-  await page.screenshot({ path: `${OUT}/03-ldm.png`, fullPage: false })
+  await page.screenshot({ path: `${OUT}/03-models-ldm.png`, fullPage: false })
 
   step('6. PDM tab, node click, reference view')
   await page.getByRole('button', { name: 'PDM', exact: true }).click()
@@ -99,7 +99,7 @@ try {
   await page.waitForTimeout(400)
   const sidebarHeading = await page.locator('aside h3').first().innerText()
   console.log('sidebar shows:', sidebarHeading)
-  await page.screenshot({ path: `${OUT}/04-pdm.png`, fullPage: false })
+  await page.screenshot({ path: `${OUT}/04-models-pdm.png`, fullPage: false })
 
   await page.getByRole('button', { name: 'reference', exact: true }).click()
   await page.waitForSelector('svg[width]', { timeout: 20000 })
@@ -107,14 +107,14 @@ try {
   const refSvgs = await page.locator('.overflow-auto svg').count()
   console.log('reference svg rendered:', refSvgs > 0)
   if (refSvgs === 0) problems.push('reference SVG did not render')
-  await page.screenshot({ path: `${OUT}/05-reference.png`, fullPage: false })
+  await page.screenshot({ path: `${OUT}/05-reference-svg.png`, fullPage: false })
 
   step('7. CDM tab')
   await page.getByRole('button', { name: 'interactive', exact: true }).click()
   await page.getByRole('button', { name: 'CDM', exact: true }).click()
   await page.waitForTimeout(1500)
   console.log('cdm nodes:', await page.locator('.react-flow__node').count())
-  await page.screenshot({ path: `${OUT}/06-cdm.png`, fullPage: false })
+  await page.screenshot({ path: `${OUT}/07-models-cdm.png`, fullPage: false })
 
   step('8. Export')
   await page.getByRole('link', { name: /Export/ }).click()
@@ -136,7 +136,7 @@ try {
   await page.getByRole('button', { name: /Download all/ }).click()
   const file = await download
   console.log('downloaded:', file.suggestedFilename())
-  await page.screenshot({ path: `${OUT}/07-export.png`, fullPage: true })
+  await page.screenshot({ path: `${OUT}/06-export.png`, fullPage: true })
 
   step('9. PDF export')
   const pdfDownload = page.waitForEvent('download', { timeout: 60000 })

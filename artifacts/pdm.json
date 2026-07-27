@@ -2,7 +2,7 @@
   "model_type": "PDM",
   "project_id": "automated-data-modeling",
   "dataset_id": "reverse_data_modelling_poc",
-  "generated_at": "2026-07-26T19:49:15.695741Z",
+  "generated_at": "2026-07-27T05:50:11.774768Z",
   "entities": [
     {
       "name": "collateral",

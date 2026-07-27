@@ -1,5 +1,5 @@
 model_type: CDM
-generated_at: '2026-07-26T19:49:16.200306Z'
+generated_at: '2026-07-27T05:50:12.295325Z'
 concepts:
 - name: Credit Event
   definition: A discrete deterioration or recovery on a customer or exposure — default, delinquency, forbearance,
