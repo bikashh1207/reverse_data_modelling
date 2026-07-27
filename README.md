@@ -76,6 +76,7 @@ The demo dataset is a retail-banking credit-risk warehouse: `customer`,
 ```bash
 # backend
 cd backend && python -m venv .venv && source .venv/bin/activate
+#.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 uvicorn main:app --reload            # http://localhost:8000/docs
 

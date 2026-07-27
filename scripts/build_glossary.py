@@ -142,6 +142,10 @@ def main() -> int:
         "--out", type=Path, default=BACKEND / "data" / "glossary" / "credit_risk_glossary.csv"
     )
     args = parser.parse_args()
+    args.out = args.out.resolve()
+    args.ddl = args.ddl.resolve()
+    args.definitions = args.definitions.resolve()
+
 
     rows, missing = build_rows(args.ddl, args.definitions)
 
