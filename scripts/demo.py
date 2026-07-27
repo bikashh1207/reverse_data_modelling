@@ -69,6 +69,12 @@ def main() -> int:
     parser.add_argument("--no-profile", action="store_true", help="Skip the profiling step.")
     parser.add_argument("--no-png", action="store_true", help="Skip rasterising to PNG.")
     args = parser.parse_args()
+    args.ddl = args.ddl.resolve()
+    args.glossary = args.glossary.resolve()
+    args.out = args.out.resolve()
+    args.data = args.data.resolve()
+
+
 
     for path in (args.ddl, args.glossary):
         if not path.exists():
