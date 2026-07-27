@@ -5,6 +5,7 @@ import api, { errorMessage } from '../services/api.js'
 import { useSession } from '../state/SessionContext.jsx'
 import ModelPanel from '../components/ModelPanel.jsx'
 import ChatBot from '../components/ChatBot.jsx'
+import FindingsModal from '../components/FindingsModal.jsx'
 import { MODEL_THEME } from '../lib/modelGraph.js'
 
 const KINDS = ['pdm', 'ldm', 'cdm', 'odm']
@@ -45,6 +46,7 @@ export default function ModelPage() {
   const [running, setRunning] = useState(false)
   const [current, setCurrent] = useState(null)
   const [error, setError] = useState(null)
+  const [findingsModalSeverity, setFindingsModalSeverity] = useState(null)
 
   const setStep = (key, state) => setSteps((s) => ({ ...s, [key]: state }))
 
@@ -231,15 +233,34 @@ export default function ModelPage() {
               rows from {profile.source}
             </span>
             {findingCounts.error > 0 && (
-              <span className="chip bg-red-100 text-red-800">{findingCounts.error} errors</span>
+              <button
+                type="button"
+                onClick={() => setFindingsModalSeverity('error')}
+                className="chip bg-red-100 text-red-800 hover:bg-red-200 transition-colors font-semibold cursor-pointer"
+                title="Click to view detailed error list"
+              >
+                {findingCounts.error} errors
+              </button>
             )}
             {findingCounts.warning > 0 && (
-              <span className="chip bg-amber-100 text-amber-800">
+              <button
+                type="button"
+                onClick={() => setFindingsModalSeverity('warning')}
+                className="chip bg-amber-100 text-amber-800 hover:bg-amber-200 transition-colors font-semibold cursor-pointer"
+                title="Click to view detailed warning list"
+              >
                 {findingCounts.warning} warnings
-              </span>
+              </button>
             )}
             {findingCounts.info > 0 && (
-              <span className="chip bg-slate-100 text-slate-600">{findingCounts.info} notes</span>
+              <button
+                type="button"
+                onClick={() => setFindingsModalSeverity('info')}
+                className="chip bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors font-semibold cursor-pointer"
+                title="Click to view detailed notes list"
+              >
+                {findingCounts.info} notes
+              </button>
             )}
           </div>
         )}
@@ -257,6 +278,15 @@ export default function ModelPage() {
 
       {/* Floating AI Assistant Chatbot */}
       <ChatBot />
+
+      {/* Findings Details Modal */}
+      {findingsModalSeverity && (
+        <FindingsModal
+          profile={profile}
+          initialSeverity={findingsModalSeverity}
+          onClose={() => setFindingsModalSeverity(null)}
+        />
+      )}
     </div>
   )
 }
