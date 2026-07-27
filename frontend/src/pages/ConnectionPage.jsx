@@ -157,70 +157,71 @@ export default function ConnectionPage() {
 
   return (
     <div className="mx-auto max-w-4xl space-y-6 p-6">
-      {/* Hero Overview Header */}
-      <div className="rounded-xl border border-slate-200 bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 p-6 text-white shadow-lg">
-        <div className="flex flex-col gap-3">
+      {/* Overview Header - Matching Application Light Theme */}
+      <div className="card p-5">
+        <div className="flex flex-col gap-2">
           <div className="flex items-center gap-2">
-            <span className="rounded-full bg-indigo-500/20 px-3 py-1 text-xs font-semibold text-indigo-300 ring-1 ring-inset ring-indigo-500/30">
+            <span className="chip bg-blue-100 text-blue-800 font-medium">
               Enterprise Data Architecture
             </span>
-            <span className="rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-semibold text-emerald-300 ring-1 ring-inset ring-emerald-500/30">
+            <span className="chip bg-emerald-100 text-emerald-800 font-medium">
               AI-Powered Pipeline
             </span>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+          <h1 className="text-xl font-bold tracking-tight text-slate-900">
             Reverse Data Modeling Studio
           </h1>
-          <p className="max-w-2xl text-sm leading-relaxed text-slate-300">
+          <p className="max-w-3xl text-xs leading-relaxed text-slate-600">
             Reverse-engineer verified <strong>Physical (PDM)</strong>, <strong>Logical (LDM)</strong>, 
             <strong>Conceptual (CDM)</strong>, and <strong>Ontology Knowledge Graph (ODM)</strong> models 
             from live BigQuery datasets or offline SQL DDL files — enriched with business glossaries.
           </p>
         </div>
 
-        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-lg border border-slate-700/60 bg-slate-800/60 p-3.5 backdrop-blur">
-            <div className="flex items-center gap-2 text-xs font-semibold text-blue-400">
-              <span className="h-2 w-2 rounded-full bg-blue-400" />
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="rounded-lg border border-slate-200 bg-slate-50/80 p-3">
+            <div className="flex items-center gap-2 text-xs font-semibold text-blue-700">
+              <span className="h-2 w-2 rounded-full bg-blue-600" />
               1. Physical (PDM)
             </div>
-            <p className="mt-1 text-[11px] text-slate-300">
+            <p className="mt-1 text-[11px] text-slate-500">
               Deterministic schema introspection. Extracts tables, types, PKs, and FK constraints without hallucination.
             </p>
           </div>
 
-          <div className="rounded-lg border border-slate-700/60 bg-slate-800/60 p-3.5 backdrop-blur">
-            <div className="flex items-center gap-2 text-xs font-semibold text-emerald-400">
-              <span className="h-2 w-2 rounded-full bg-emerald-400" />
+          <div className="rounded-lg border border-slate-200 bg-slate-50/80 p-3">
+            <div className="flex items-center gap-2 text-xs font-semibold text-emerald-700">
+              <span className="h-2 w-2 rounded-full bg-emerald-600" />
               2. Logical (LDM)
             </div>
-            <p className="mt-1 text-[11px] text-slate-300">
+            <p className="mt-1 text-[11px] text-slate-500">
               Business terminology alignment using Claude LLM or rules engine with business glossary definitions.
             </p>
           </div>
 
-          <div className="rounded-lg border border-slate-700/60 bg-slate-800/60 p-3.5 backdrop-blur">
-            <div className="flex items-center gap-2 text-xs font-semibold text-amber-400">
-              <span className="h-2 w-2 rounded-full bg-amber-400" />
+          <div className="rounded-lg border border-slate-200 bg-slate-50/80 p-3">
+            <div className="flex items-center gap-2 text-xs font-semibold text-amber-700">
+              <span className="h-2 w-2 rounded-full bg-amber-600" />
               3. Conceptual (CDM)
             </div>
-            <p className="mt-1 text-[11px] text-slate-300">
+            <p className="mt-1 text-[11px] text-slate-500">
               Domain concept aggregation clustering entities into high-level enterprise business domains.
             </p>
           </div>
 
-          <div className="rounded-lg border border-slate-700/60 bg-slate-800/60 p-3.5 backdrop-blur">
-            <div className="flex items-center gap-2 text-xs font-semibold text-purple-400">
-              <span className="h-2 w-2 rounded-full bg-purple-400" />
+          <div className="rounded-lg border border-slate-200 bg-slate-50/80 p-3">
+            <div className="flex items-center gap-2 text-xs font-semibold text-purple-700">
+              <span className="h-2 w-2 rounded-full bg-purple-600" />
               4. Ontology (ODM)
             </div>
-            <p className="mt-1 text-[11px] text-slate-300">
+            <p className="mt-1 text-[11px] text-slate-500">
               Semantic RDF/OWL Knowledge Graph generation with class hierarchy and property predicates.
             </p>
           </div>
         </div>
       </div>
 
+      {error && (
         <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
           {error}
         </div>

@@ -5,6 +5,7 @@ import api, { errorMessage } from '../services/api.js'
 import { useSession } from '../state/SessionContext.jsx'
 import ModelPanel from '../components/ModelPanel.jsx'
 import ChatBot from '../components/ChatBot.jsx'
+import { MODEL_THEME } from '../lib/modelGraph.js'
 
 const KINDS = ['pdm', 'ldm', 'cdm', 'odm']
 
