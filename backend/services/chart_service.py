@@ -335,6 +335,60 @@ def cdm_diagram(cdm: CDM, views: dict[str, Any] | None = None) -> Diagram:
     return _laid_out(Diagram(title=spec.get("title", "Conceptual Data Model"), cards=cards, edges=edges))
 
 
+def odm_diagram(odm: dict[str, Any], views: dict[str, Any] | None = None) -> Diagram:
+    views = views if views is not None else load_views()
+    spec = (views.get("models") or {}).get("odm") or {}
+    entity_spec = spec.get("entities") or {}
+
+    classes = odm.get("classes", [])
+    datatype_props = odm.get("datatype_properties", [])
+    props_by_class: dict[str, list[dict]] = {}
+    for dp in datatype_props:
+        domain = dp.get("domain", "")
+        props_by_class.setdefault(domain, []).append(dp)
+
+    cards: list[Card] = []
+    for index, cls in enumerate(classes):
+        cls_id = cls.get("id", "")
+        cls_name = cls.get("name", "")
+        config = entity_spec.get(cls_name) or {}
+        header, body, border = _colors(views, config.get("color") or "purple")
+
+        c_props = props_by_class.get(cls_id, [])
+        rows = [
+            Row(
+                label=dp["name"],
+                type_text=dp.get("range", "").replace("xsd:", ""),
+                is_primary_key=dp.get("is_primary_key", False),
+            )
+            for dp in c_props
+        ]
+        cards.append(
+            Card(
+                key=cls_name,
+                title=cls_name,
+                rows=rows,
+                badge="owl:Class",
+                header_fill=header,
+                body_fill=body,
+                border=border,
+                grid=tuple(config.get("grid") or _auto_grid(index)),
+            )
+        )
+
+    edges = [
+        Edge(
+            source=op.get("domain", "").replace(":", ""),
+            target=op.get("range", "").replace(":", ""),
+            label=op.get("predicate", ""),
+            self_loop=op.get("domain", "").replace(":", "") == op.get("range", "").replace(":", ""),
+        )
+        for op in odm.get("object_properties", [])
+    ]
+
+    return _laid_out(Diagram(title=spec.get("title", "Ontology Data Model"), cards=cards, edges=edges))
+
+
 def _select_columns(columns: Sequence[Any], wanted: Sequence[str] | None) -> list[Any]:
     """Apply the curated column subset, preserving the configured order."""
     if not wanted:
@@ -808,7 +862,7 @@ def _mermaid_label(text: str) -> str:
 
 
 def build_diagram(
-    model: PDM | LDM | CDM,
+    model: PDM | LDM | CDM | dict,
     views: dict[str, Any] | None = None,
     glossary_columns: Sequence[Any] = (),
     profile: Any = None,
@@ -817,11 +871,15 @@ def build_diagram(
         return pdm_diagram(model, views, glossary_columns, profile)
     if isinstance(model, LDM):
         return ldm_diagram(model, views)
+    if isinstance(model, CDM):
+        return cdm_diagram(model, views)
+    if isinstance(model, dict):
+        return odm_diagram(model, views)
     return cdm_diagram(model, views)
 
 
 def render(
-    model: PDM | LDM | CDM,
+    model: PDM | LDM | CDM | dict,
     views: dict[str, Any] | None = None,
     glossary_columns: Sequence[Any] = (),
     profile: Any = None,

@@ -18,6 +18,8 @@ import CrowsFootMarkers, { MARKER_MANY, MARKER_ONE } from './CrowsFootMarkers.js
 import DetailSidebar from './DetailSidebar.jsx'
 import EntityNode from './EntityNode.jsx'
 
+import RelationshipsModal from './RelationshipsModal.jsx'
+
 const NODE_TYPES = { entity: EntityNode }
 
 /**
@@ -26,14 +28,22 @@ const NODE_TYPES = { entity: EntityNode }
  * React Flow provider and one outside it — and keeping the switch in a single
  * place stops it appearing to jump when the view changes.
  */
-function Toolbar({ kind, controls, nodeCount, edgeCount }) {
+function Toolbar({ kind, controls, nodeCount, edgeCount, onOpenRelationships }) {
   const theme = MODEL_THEME[kind]
 
   return (
     <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 bg-white px-3 py-2 pr-48">
       <span className={`chip ${theme.chip}`}>{theme.label}</span>
       <span className="text-xs text-slate-500">
-        {nodeCount} {kind === 'cdm' ? 'concepts' : 'entities'} &middot; {edgeCount} relationships
+        {nodeCount} {kind === 'cdm' ? 'concepts' : 'entities'} &middot;{' '}
+        <button
+          type="button"
+          onClick={onOpenRelationships}
+          className="font-medium text-indigo-600 underline hover:text-indigo-800 transition-colors"
+          title="Click to view full relationship details modal"
+        >
+          {edgeCount} relationships
+        </button>
       </span>
       <div className="ml-auto flex items-center gap-1">{controls}</div>
     </div>
@@ -41,7 +51,7 @@ function Toolbar({ kind, controls, nodeCount, edgeCount }) {
 }
 
 /** The interactive canvas. Split out so it can sit inside ReactFlowProvider. */
-function Canvas({ kind, model, profile, selectedId, onSelect }) {
+function Canvas({ kind, model, profile, selectedId, onSelect, onOpenRelationships }) {
   const [direction, setDirection] = useState('LR')
   const [nodes, setNodes, onNodesChange] = useNodesState([])
   const [edges, setEdges, onEdgesChange] = useEdgesState([])
@@ -73,8 +83,6 @@ function Canvas({ kind, model, profile, selectedId, onSelect }) {
         target: edge.target,
         label: edge.label,
         type: 'smoothstep',
-        // The child end gets the crow's foot, the parent end the single bar,
-        // which is the convention the reference diagrams use.
         markerStart: edge.type === 'one-to-one' ? MARKER_ONE : MARKER_MANY,
         markerEnd: MARKER_ONE,
         animated: false,
@@ -91,7 +99,6 @@ function Canvas({ kind, model, profile, selectedId, onSelect }) {
       })),
     )
 
-    // Let React Flow measure the new nodes before framing them.
     const timer = setTimeout(() => fitView({ padding: 0.15, duration: 300 }), 60)
     return () => clearTimeout(timer)
   }, [graph, direction, kind, profile, setNodes, setEdges, fitView])
@@ -109,6 +116,7 @@ function Canvas({ kind, model, profile, selectedId, onSelect }) {
         kind={kind}
         nodeCount={graph.nodes.length}
         edgeCount={graph.edges.length}
+        onOpenRelationships={onOpenRelationships}
         controls={
           <>
             <button
@@ -169,7 +177,7 @@ function Canvas({ kind, model, profile, selectedId, onSelect }) {
 }
 
 /** The server-rendered SVG, which is what matches the reference diagrams. */
-function ReferenceView({ kind, nodeCount, edgeCount }) {
+function ReferenceView({ kind, nodeCount, edgeCount, onOpenRelationships }) {
   const [svg, setSvg] = useState(null)
   const [error, setError] = useState(null)
 
@@ -192,6 +200,7 @@ function ReferenceView({ kind, nodeCount, edgeCount }) {
         kind={kind}
         nodeCount={nodeCount}
         edgeCount={edgeCount}
+        onOpenRelationships={onOpenRelationships}
         controls={
           <span className="text-[11px] text-slate-400">
             Server-rendered, laid out to match the reference
@@ -227,6 +236,7 @@ function ReferenceView({ kind, nodeCount, edgeCount }) {
 export default function ERDiagram({ kind, model, profile, selectedId, onSelect }) {
   const [view, setView] = useState('interactive')
   const [ownSelection, setOwnSelection] = useState(null)
+  const [showRelModal, setShowRelModal] = useState(false)
   const graph = useMemo(() => toGraph(kind, model, profile), [kind, model, profile])
 
   // Selection can be driven from outside — the entity list next to the diagram
@@ -254,6 +264,7 @@ export default function ERDiagram({ kind, model, profile, selectedId, onSelect }
               profile={profile}
               selectedId={activeId}
               onSelect={select}
+              onOpenRelationships={() => setShowRelModal(true)}
             />
             <ViewToggleOverlay view={view} onView={setView} />
           </div>
@@ -264,10 +275,20 @@ export default function ERDiagram({ kind, model, profile, selectedId, onSelect }
             kind={kind}
             nodeCount={graph.nodes.length}
             edgeCount={graph.edges.length}
+            onOpenRelationships={() => setShowRelModal(true)}
           />
           <ViewToggleOverlay view={view} onView={setView} />
         </div>
       )}
+
+      <RelationshipsModal
+        isOpen={showRelModal}
+        onClose={() => setShowRelModal(false)}
+        kind={kind}
+        model={model}
+        profile={profile}
+        onSelectEntity={select}
+      />
     </div>
   )
 }

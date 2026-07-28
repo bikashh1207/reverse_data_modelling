@@ -16,7 +16,7 @@ logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/api/charts", tags=["charts"])
 
-_MODELS: dict[str, type] = {"pdm": PDM, "ldm": LDM, "cdm": CDM}
+_MODELS: dict[str, type | None] = {"pdm": PDM, "ldm": LDM, "cdm": CDM, "odm": None}
 
 _MEDIA_TYPES = {
     "svg": "image/svg+xml",
@@ -38,7 +38,10 @@ def _load(session_id: str, model: str):
             status.HTTP_404_NOT_FOUND,
             f"No {model.upper()} generated for this session yet.",
         )
-    return _MODELS[model].model_validate(payload)
+    model_cls = _MODELS[model]
+    if model_cls is None:
+        return payload
+    return model_cls.model_validate(payload)
 
 
 def _glossary_columns(session_id: str) -> list[GlossaryColumnEntry]:

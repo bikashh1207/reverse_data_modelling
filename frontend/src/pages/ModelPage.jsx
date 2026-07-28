@@ -4,14 +4,17 @@ import { useNavigate } from 'react-router-dom'
 import api, { errorMessage } from '../services/api.js'
 import { useSession } from '../state/SessionContext.jsx'
 import ModelPanel from '../components/ModelPanel.jsx'
+import ChatBot from '../components/ChatBot.jsx'
+import FindingsModal from '../components/FindingsModal.jsx'
 import { MODEL_THEME } from '../lib/modelGraph.js'
 
-const KINDS = ['pdm', 'ldm', 'cdm']
+const KINDS = ['pdm', 'ldm', 'cdm', 'odm']
 
 const STATUS_TEXT = {
   pdm: 'Introspecting schema…',
   ldm: 'Mapping to glossary…',
   cdm: 'Abstracting to concepts…',
+  odm: 'Generating ontology graph…',
   profile: 'Profiling data…',
 }
 
@@ -19,8 +22,8 @@ function StepIndicator({ state, label }) {
   const marks = {
     pending: { icon: '○', className: 'text-slate-300' },
     running: { icon: '◐', className: 'text-slate-800 animate-pulse' },
-    done: { icon: '●', className: 'text-emerald-600' },
-    failed: { icon: '×', className: 'text-red-600' },
+    done: { icon: '●', className: 'text-emerald-600 font-bold' },
+    failed: { icon: '×', className: 'text-red-600 font-bold' },
     skipped: { icon: '–', className: 'text-slate-300' },
   }
   const mark = marks[state] || marks.pending
@@ -43,17 +46,16 @@ export default function ModelPage() {
   const [running, setRunning] = useState(false)
   const [current, setCurrent] = useState(null)
   const [error, setError] = useState(null)
+  const [findingsModalSeverity, setFindingsModalSeverity] = useState(null)
 
   const setStep = (key, state) => setSteps((s) => ({ ...s, [key]: state }))
 
   const generateAll = useCallback(async () => {
     setRunning(true)
     setError(null)
-    setSteps({ pdm: 'pending', ldm: 'pending', cdm: 'pending', profile: 'pending' })
+    setSteps({ pdm: 'pending', ldm: 'pending', cdm: 'pending', odm: 'pending', profile: 'pending' })
 
     try {
-      // The PDM is regenerated only when there isn't one — it is deterministic,
-      // and its scope was chosen on the Connect page rather than here.
       if (!models.pdm) {
         setCurrent('pdm')
         setStep('pdm', 'running')
@@ -73,17 +75,19 @@ export default function ModelPage() {
       setModel('cdm', await api.generateCdm())
       setStep('cdm', 'done')
 
+      setCurrent('odm')
+      setStep('odm', 'running')
+      setModel('odm', await api.generateOdm())
+      setStep('odm', 'done')
+
       setCurrent('profile')
       setStep('profile', 'running')
       try {
         const report = await api.runProfile({})
         setProfile(report)
-        // The PDM picks up observed row counts and nullability, so re-read it.
         setModel('pdm', await api.model('pdm'))
         setStep('profile', 'done')
       } catch {
-        // No data to profile is the normal case for a DDL-only session. It is
-        // not a pipeline failure, so it must not be reported as one.
         setStep('profile', 'skipped')
       }
 
@@ -103,7 +107,10 @@ export default function ModelPage() {
     setError(null)
     setStep(kind, 'running')
     try {
-      const model = kind === 'ldm' ? await api.generateLdm() : await api.generateCdm()
+      let model
+      if (kind === 'ldm') model = await api.generateLdm()
+      else if (kind === 'cdm') model = await api.generateCdm()
+      else if (kind === 'odm') model = await api.generateOdm()
       setModel(kind, model)
       setStep(kind, 'done')
     } catch (exc) {
@@ -137,29 +144,42 @@ export default function ModelPage() {
   }
 
   return (
-    <div className="flex h-full flex-col">
+    <div className="flex h-full flex-col relative">
       <div className="border-b border-slate-200 bg-white px-6 py-3">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1.5">
             {KINDS.map((kind) => {
-              const theme = MODEL_THEME[kind]
+              const theme = MODEL_THEME[kind] || { label: kind, accent: '#64748b' }
               const present = Boolean(models[kind])
+              const isRunning = steps[kind] === 'running'
+
               return (
                 <button
                   key={kind}
                   type="button"
                   onClick={() => setTab(kind)}
-                  className={`flex items-center gap-2 rounded-md px-3 py-1.5 text-sm transition-colors ${
+                  className={`flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium transition-all ${
                     tab === kind
-                      ? 'bg-slate-900 text-white'
+                      ? 'bg-slate-900 text-white shadow-sm'
                       : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
                   }`}
                 >
+                  {/* Live Status Indicator Dot/Badge */}
                   <span
-                    className="h-2 w-2 rounded-full"
-                    style={{ background: present ? theme.accent : '#cbd5e1' }}
+                    className={`h-2.5 w-2.5 rounded-full transition-colors ${
+                      present
+                        ? 'bg-emerald-500 ring-2 ring-emerald-500/30'
+                        : isRunning
+                        ? 'bg-amber-400 animate-pulse'
+                        : 'bg-slate-300'
+                    }`}
                   />
-                  {kind.toUpperCase()}
+                  <span>{kind.toUpperCase()}</span>
+                  {present && (
+                    <span className="rounded bg-emerald-500/20 px-1 py-0.2 text-[10px] font-bold text-emerald-600">
+                      ✓
+                    </span>
+                  )}
                 </button>
               )
             })}
@@ -168,7 +188,7 @@ export default function ModelPage() {
           <div className="flex flex-wrap items-center gap-4">
             {Object.keys(steps).length > 0 && (
               <div className="flex items-center gap-3">
-                {['pdm', 'ldm', 'cdm', 'profile'].map((key) => (
+                {['pdm', 'ldm', 'cdm', 'odm', 'profile'].map((key) => (
                   <StepIndicator
                     key={key}
                     state={steps[key]}
@@ -213,15 +233,34 @@ export default function ModelPage() {
               rows from {profile.source}
             </span>
             {findingCounts.error > 0 && (
-              <span className="chip bg-red-100 text-red-800">{findingCounts.error} errors</span>
+              <button
+                type="button"
+                onClick={() => setFindingsModalSeverity('error')}
+                className="chip bg-red-100 text-red-800 hover:bg-red-200 transition-colors font-semibold cursor-pointer"
+                title="Click to view detailed error list"
+              >
+                {findingCounts.error} errors
+              </button>
             )}
             {findingCounts.warning > 0 && (
-              <span className="chip bg-amber-100 text-amber-800">
+              <button
+                type="button"
+                onClick={() => setFindingsModalSeverity('warning')}
+                className="chip bg-amber-100 text-amber-800 hover:bg-amber-200 transition-colors font-semibold cursor-pointer"
+                title="Click to view detailed warning list"
+              >
                 {findingCounts.warning} warnings
-              </span>
+              </button>
             )}
             {findingCounts.info > 0 && (
-              <span className="chip bg-slate-100 text-slate-600">{findingCounts.info} notes</span>
+              <button
+                type="button"
+                onClick={() => setFindingsModalSeverity('info')}
+                className="chip bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors font-semibold cursor-pointer"
+                title="Click to view detailed notes list"
+              >
+                {findingCounts.info} notes
+              </button>
             )}
           </div>
         )}
@@ -236,6 +275,18 @@ export default function ModelPage() {
       <div className="min-h-0 flex-1">
         <ModelPanel kind={tab} model={models[tab]} profile={tab === 'pdm' ? profile : null} />
       </div>
+
+      {/* Floating AI Assistant Chatbot */}
+      <ChatBot />
+
+      {/* Findings Details Modal */}
+      {findingsModalSeverity && (
+        <FindingsModal
+          profile={profile}
+          initialSeverity={findingsModalSeverity}
+          onClose={() => setFindingsModalSeverity(null)}
+        />
+      )}
     </div>
   )
 }
